@@ -2,7 +2,7 @@
 
 # 🌉 Bombay Analytics
 
-India's Community for Credit & Lending Analytics Professionals
+India's Community for Credit Risk & Lending Analytics Professionals
 
 ## Our Aim
 

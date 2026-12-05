@@ -25,7 +25,6 @@
   }
   body { background:var(--outer); max-width:none; padding:1rem 0.75rem; }
   @media(min-width:768px){ body { padding:2rem 1rem; } }
-  @media(max-width:767px){ body { padding-bottom:64px; } }
   .paper { max-width:64rem; margin:0 auto; background:var(--paper); border:1px solid var(--border); box-shadow:0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); padding:1.5rem 1.25rem; }
   @media(min-width:768px){ .paper { padding:2rem 2.5rem; } }
   .masthead, .headline { font-family:'Playfair Display', Georgia, serif; }
@@ -45,12 +44,18 @@
   .rule-double::after { content:''; position:absolute; top:2px; left:0; right:0; border-top:1px solid var(--ink); }
   .rule-single { border-bottom:1px solid var(--ink); margin-top:0.5rem; }
   .mainnav { margin-top:1.5rem; }
-  .mainnav-row { display:flex; align-items:center; justify-content:center; gap:2.5rem; padding-top:0.75rem; padding-bottom:0.25rem; }
+  .mainnav-row { display:flex; align-items:center; gap:2.5rem; padding-top:0.75rem; padding-bottom:0.25rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; width:max-content; max-width:100%; margin:0 auto; }
+  .mainnav-row::-webkit-scrollbar { display:none; }
+  .mainnav-row a { flex-shrink:0; }
   .mainnav a { font-family:'Inter', sans-serif; letter-spacing:.26em; text-transform:uppercase; font-size:11px; font-weight:600; text-decoration:none; color:var(--ink); }
   @media(min-width:768px){ .mainnav a { font-size:12px; } }
   .mainnav a.active { border-bottom:2px solid var(--ink); padding-bottom:2px; }
   .mainnav a.muted { color:#737373; }
   .mainnav a.muted:hover { color:var(--ink); }
+  .kb-panel { border:1px solid var(--line); background:var(--panel); padding:0.75rem 1.25rem; margin-top:0.75rem; }
+  .kb-panel[hidden] { display:none; }
+  .kb-panel a { display:block; font-family:'Inter', sans-serif; font-size:14px; font-weight:600; padding:0.25rem 0; text-decoration:none; }
+  .join-below { text-align:center; margin-top:1.25rem; }
   .content { padding-top:2.25rem; }
   section { margin-top:3rem; }
   section:first-child { margin-top:0; }
@@ -81,11 +86,6 @@
   .foot-nav { display:flex; gap:1.25rem; font-family:'Inter', sans-serif; font-weight:500; }
   .foot-nav a { text-decoration:none; color:#525252; }
   .foot-nav a:hover { color:var(--ink); }
-  .bottombar { display:grid; grid-template-columns:repeat(3,1fr); position:fixed; bottom:0; left:0; right:0; z-index:40; background:var(--ink); color:var(--paper); height:3.5rem; padding-bottom:env(safe-area-inset-bottom); }
-  @media(min-width:768px){ .bottombar { display:none; } }
-  .bottombar a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-family:'Inter', sans-serif; font-size:9px; letter-spacing:.24em; text-transform:uppercase; text-decoration:none; color:rgba(251,248,240,.6); }
-  .bottombar a.active { color:var(--paper); font-weight:700; }
-  .bottombar .ico { font-size:16px; line-height:1; letter-spacing:0; }
   .medium { font-weight:500; } .semibold { font-weight:600; } .bold { font-weight:700; }
   .muted { color:#737373; }
   /* Guide extras */
@@ -139,17 +139,22 @@
 
   <div class="masthead-block">
     <a href="./" class="masthead">🌉 Bombay Analytics</a>
-    <p class="tagline">India's Community for Credit &amp; Lending Analytics Professionals</p>
+    <p class="tagline">India's Community for Credit Risk &amp; Lending Analytics Professionals</p>
   </div>
 
   <nav class="mainnav rule-double">
     <div class="mainnav-row">
       <a href="./" class="muted">Home</a>
-      <a href="approval-rate-analysis.html" class="active">Approval Rate</a>
-      <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink btn-small">Join</a>
+      <a href="#" class="active" id="kbToggle" aria-expanded="false" aria-controls="kbPanel">Knowledge Base ▾</a>
     </div>
   </nav>
   <div class="rule-single"></div>
+  <div class="kb-panel" id="kbPanel" hidden>
+    <a href="approval-rate-analysis.html">Approval Rate Analysis</a>
+  </div>
+  <div class="join-below">
+    <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink">Join</a>
+  </div>
 
   <main class="content">
     <p class="kicker-sm">Guide 01 · Funnel Monitoring</p>
@@ -272,21 +277,15 @@
     <div class="rule-double"></div>
     <div class="foot-row">
       <p class="masthead">🌉 Bombay Analytics</p>
-      <p>India's Community for Credit &amp; Lending Analytics Professionals</p>
+      <p>India's Community for Credit Risk &amp; Lending Analytics Professionals</p>
       <nav class="foot-nav">
         <a href="./">Home</a>
-        <a href="approval-rate-analysis.html">Approval Rate</a>
+        <a href="#">Knowledge Base</a>
         <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener">Join</a>
       </nav>
     </div>
   </footer>
 </div>
-
-<nav class="bottombar">
-  <a href="./"><span class="ico">🌉</span>Home</a>
-  <a href="approval-rate-analysis.html" class="active"><span class="ico">📚</span>Guide</a>
-  <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener"><span class="ico">💬</span>Join</a>
-</nav>
 
 <script>
 const days = [
@@ -447,6 +446,16 @@ document.querySelector('#rejectTable tbody').innerHTML = rejectReasons.map(r => 
 
 renderDaily();
 setSegment('age');
+</script>
+
+<script>
+document.getElementById('kbToggle').addEventListener('click', function (e) {
+  e.preventDefault();
+  var panel = document.getElementById('kbPanel');
+  var open = panel.hidden;
+  panel.hidden = !open;
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
 </script>
 </body>
 </html>
