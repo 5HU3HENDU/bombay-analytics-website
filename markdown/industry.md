@@ -2,10 +2,9 @@
 
 # Industry
 
-## Banks
+## Indian Banks
 
 | Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
-| --- | --- | --- | --- | --- | --- | --- |
 | Bank of Baroda | 15.12 | 1.78 | 2.74 | 1.26 | Vadodara | |
 | Bank of India | 8.55 | 1.60 | 2.47 | 1.01 | Mumbai | |
 | Bank of Maharashtra | 3.29 | 1.25 | 3.86 | 2.02 | Pune | |
@@ -39,22 +38,9 @@
 | South Indian Bank | 1.10 | 1.24 | 3.33 | 1.08 | Thrissur | |
 | Tamilnad Mercantile Bank | 0.61 | 0.61 | 4.19 | 2.18 | Thoothukudi | |
 | YES Bank | 3.10 | 1.20 | 2.60 | 0.90 | Mumbai | |
-| AU Small Finance Bank | 1.50 | 1.99 | 5.8 | 1.7 | Jaipur | |
-| Capital Small Finance Bank | 0.10 | 2.36 | 4.24 | 1.39 | Jalandhar | |
-| Equitas Small Finance Bank | 0.51 | 2.29 | 6.69 | 1.3 | Chennai | |
-| ESAF Small Finance Bank | 0.24 | 2.84 | 8.2 | 1.5 | Thrissur | |
-| Jana Small Finance Bank | 0.39 | 2.17 | 7.54 | 1.4 | Bengaluru | |
-| Shivalik Small Finance Bank | — | — | — | — | Noida | |
-| slice Small Finance Bank | — | — | — | — | Guwahati | |
-| Suryoday Small Finance Bank | 0.15 | 2.9 | 7.2 | 1.5 | Navi Mumbai | |
-| Ujjivan Small Finance Bank | 0.45 | 2.10 | 8.4 | 2.4 | Bengaluru | |
-| Unity Small Finance Bank | 0.13 | — | 8.45 | — | Mumbai | |
-| Utkarsh Small Finance Bank | 0.20 | 5.96 | 6.3 | -0.24 | Varanasi | |
-| Airtel Payments Bank | — | — | — | — | New Delhi | |
-| Fino Payments Bank | — | — | — | — | Navi Mumbai | |
-| India Post Payments Bank | — | — | — | — | New Delhi | |
-| Jio Payments Bank | — | — | — | — | Navi Mumbai | |
-| NSDL Payments Bank | — | — | — | — | Mumbai | |
+## Foreign Banks
+
+| Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
 | AB Bank | — | — | — | — | Mumbai | |
 | American Express | — | — | — | — | Gurugram | |
 | ANZ | — | — | — | — | Mumbai | |
@@ -99,23 +85,53 @@
 | United Overseas Bank | — | — | — | — | Mumbai | |
 | VTB Bank | — | — | — | — | New Delhi | |
 | Woori Bank | — | — | — | — | Mumbai | |
+## Payments Banks
 
-## Cooperative Banks
+| Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
+| Airtel Payments Bank | — | — | — | — | New Delhi | |
+| Fino Payments Bank | — | — | — | — | Navi Mumbai | |
+| India Post Payments Bank | — | — | — | — | New Delhi | |
+| Jio Payments Bank | — | — | — | — | Navi Mumbai | |
+| NSDL Payments Bank | — | — | — | — | Mumbai | |
+## Small Finance Banks
+
+| Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
+| AU Small Finance Bank | 1.50 | 1.99 | 5.8 | 1.7 | Jaipur | |
+| Capital Small Finance Bank | 0.10 | 2.36 | 4.24 | 1.39 | Jalandhar | |
+| Equitas Small Finance Bank | 0.51 | 2.29 | 6.69 | 1.3 | Chennai | |
+| ESAF Small Finance Bank | 0.24 | 2.84 | 8.2 | 1.5 | Thrissur | |
+| Jana Small Finance Bank | 0.39 | 2.17 | 7.54 | 1.4 | Bengaluru | |
+| Shivalik Small Finance Bank | — | — | — | — | Noida | |
+| slice Small Finance Bank | — | — | — | — | Guwahati | |
+| Suryoday Small Finance Bank | 0.15 | 2.9 | 7.2 | 1.5 | Navi Mumbai | |
+| Ujjivan Small Finance Bank | 0.45 | 2.10 | 8.4 | 2.4 | Bengaluru | |
+| Unity Small Finance Bank | 0.13 | — | 8.45 | — | Mumbai | |
+| Utkarsh Small Finance Bank | 0.20 | 5.96 | 6.3 | -0.24 | Varanasi | |
+## Housing Finance
 
 | Name | Performance | Office City | Contact Person |
 | --- | --- | --- | --- |
-
 ## NBFCs
 
 | Name | Performance | Office City | Contact Person |
 | --- | --- | --- | --- |
+## Microfinance
 
+| Name | Performance | Office City | Contact Person |
+| --- | --- | --- | --- |
+## Cooperative Banks
+
+| Name | Performance | Office City | Contact Person |
+| --- | --- | --- | --- |
 ## Fintechs
 
 | Name | Performance | Office City | Contact Person |
 | --- | --- | --- | --- |
-
 ## Service Providers
 
 | Name | Type | Contact Person |
 | --- | --- | --- |
+## Regional Rural Banks
+
+| Name | Performance | Office City | Contact Person |
+| --- | --- | --- | --- |
