@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Approval Rate Analysis — Bombay Analytics</title>
+<meta name="description" content="How approval rate analysis is done in credit risk: overall metrics, trend, reject reasons, incoming and approved population distribution, and segment approval rates — with synthetic data, charts and tables.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#141310; --paper:#FBF8F0; --outer:#EFE9DA; --line:#CFC6AF; --border:#D8D0BA;
+    --gold:#B9862F; --muted:#77705E; --panel:#FDFCF9; --grey:#8A8171;
+    --nc-font-sans:'Lora', Georgia, serif;
+    --nc-tx-1:#141310; --nc-tx-2:#57534E;
+    --nc-bg-1:#FBF8F0; --nc-bg-2:#F1EAD8; --nc-bg-3:#EFE9DA;
+    --nc-lk-1:#141310; --nc-lk-2:#141310; --nc-lk-tx:#FBF8F0;
+    --nc-ac-1:#141310; --nc-ac-tx:#FBF8F0;
+    --nc-d-tx-1:#141310; --nc-d-tx-2:#57534E;
+    --nc-d-bg-1:#FBF8F0; --nc-d-bg-2:#F1EAD8; --nc-d-bg-3:#EFE9DA;
+    --nc-d-lk-1:#141310; --nc-d-lk-2:#141310; --nc-d-lk-tx:#FBF8F0;
+    --nc-d-ac-1:#141310; --nc-d-ac-tx:#FBF8F0;
+  }
+  body { background:var(--outer); max-width:none; padding:1rem 0.75rem; }
+  @media(min-width:768px){ body { padding:2rem 1rem; } }
+  @media(max-width:767px){ body { padding-bottom:64px; } }
+  .paper { max-width:64rem; margin:0 auto; background:var(--paper); border:1px solid var(--border); box-shadow:0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); padding:1.5rem 1.25rem; }
+  @media(min-width:768px){ .paper { padding:2rem 2.5rem; } }
+  .masthead, .headline { font-family:'Playfair Display', Georgia, serif; }
+  .masthead { font-size:38px; line-height:1; font-weight:900; letter-spacing:-0.02em; margin:0; text-decoration:none; color:var(--ink); }
+  @media(min-width:768px){ .masthead { font-size:58px; } }
+  h1.headline { font-size:40px; line-height:1.08; font-weight:800; margin:0.75rem 0 0; }
+  @media(min-width:768px){ h1.headline { font-size:52px; } }
+  h2.headline { font-size:30px; line-height:1.15; font-weight:800; margin:0; }
+  @media(min-width:768px){ h2.headline { font-size:36px; } }
+  h3.headline { font-size:24px; line-height:1.2; font-weight:700; margin:0; }
+  .kicker { font-family:'Inter', sans-serif; letter-spacing:.24em; text-transform:uppercase; }
+  .sans { font-family:'Inter', sans-serif; }
+  .masthead-block { text-align:center; padding-top:0.75rem; }
+  .tagline { margin:0.75rem 0 0; font-size:16px; color:#404040; }
+  @media(min-width:768px){ .tagline { font-size:18px; } }
+  .rule-double { border-top:3px solid var(--ink); position:relative; }
+  .rule-double::after { content:''; position:absolute; top:2px; left:0; right:0; border-top:1px solid var(--ink); }
+  .rule-single { border-bottom:1px solid var(--ink); margin-top:0.5rem; }
+  .mainnav { margin-top:1.5rem; }
+  .mainnav-row { display:flex; align-items:center; justify-content:center; gap:2.5rem; padding-top:0.75rem; padding-bottom:0.25rem; }
+  .mainnav a { font-family:'Inter', sans-serif; letter-spacing:.26em; text-transform:uppercase; font-size:11px; font-weight:600; text-decoration:none; color:var(--ink); }
+  @media(min-width:768px){ .mainnav a { font-size:12px; } }
+  .mainnav a.active { border-bottom:2px solid var(--ink); padding-bottom:2px; }
+  .mainnav a.muted { color:#737373; }
+  .mainnav a.muted:hover { color:var(--ink); }
+  .content { padding-top:2.25rem; }
+  section { margin-top:3rem; }
+  section:first-child { margin-top:0; }
+  .content p { font-size:16.5px; line-height:1.8; margin:0.75rem 0 0; }
+  .content h2 + p, .content h3 + p { margin-top:1rem; }
+  .content p.kicker-sm { font-family:'Inter', sans-serif; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#737373; margin:0; }
+  .content p.intro { color:#404040; }
+  .content p.note { font-family:'Inter', sans-serif; font-size:13px; color:#737373; line-height:1.6; margin-bottom:0; }
+  .content p.fine { font-size:14px; color:#525252; margin-top:1rem; margin-bottom:0; }
+  .content p.tiny { font-family:'Inter', sans-serif; font-size:12.5px; color:#737373; line-height:1.6; margin-top:1.25rem; margin-bottom:0; }
+  .content p.legend { font-family:'Inter', sans-serif; font-size:12px; color:#737373; margin-top:0.5rem; margin-bottom:0; }
+  .dash-list { list-style:none; padding-left:0; margin:1rem 0 0; }
+  .dash-list li { margin-top:0.625rem; font-size:15.5px; line-height:1.8; }
+  .dash-list li:first-child { margin-top:0; }
+  .quote { border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); border-left:none; border-right:none; padding:1rem 0; margin:1.5rem 0 0; text-align:center; font-family:'Playfair Display', Georgia, serif; font-style:italic; font-weight:600; font-size:20px; line-height:1.4; }
+  @media(min-width:768px){ .quote { font-size:24px; } }
+  .box { border:2px solid var(--ink); padding:1.25rem; }
+  @media(min-width:768px){ .box { padding:1.75rem; } }
+  .btn-ink { display:inline-block; background:var(--ink); color:var(--paper); font-family:'Inter', sans-serif; font-weight:600; text-decoration:none; padding:0.875rem 2.25rem; }
+  .btn-ink:hover { background:#262626; color:var(--paper); }
+  .btn-small { padding:0.375rem 1rem; margin:-0.25rem 0; }
+  .btn-sm { padding:0.75rem 1.5rem; font-size:14px; }
+  footer.site { margin-top:3rem; }
+  .foot-row { display:flex; flex-direction:column; align-items:center; gap:0.625rem; padding-top:1rem; font-size:13px; color:#525252; text-align:center; }
+  .foot-row p { font-size:13px; margin:0; }
+  @media(min-width:768px){ .foot-row { flex-direction:row; justify-content:space-between; text-align:left; } }
+  .foot-row .masthead { font-size:16px; font-weight:700; letter-spacing:0; }
+  .foot-nav { display:flex; gap:1.25rem; font-family:'Inter', sans-serif; font-weight:500; }
+  .foot-nav a { text-decoration:none; color:#525252; }
+  .foot-nav a:hover { color:var(--ink); }
+  .bottombar { display:grid; grid-template-columns:repeat(3,1fr); position:fixed; bottom:0; left:0; right:0; z-index:40; background:var(--ink); color:var(--paper); height:3.5rem; padding-bottom:env(safe-area-inset-bottom); }
+  @media(min-width:768px){ .bottombar { display:none; } }
+  .bottombar a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-family:'Inter', sans-serif; font-size:9px; letter-spacing:.24em; text-transform:uppercase; text-decoration:none; color:rgba(251,248,240,.6); }
+  .bottombar a.active { color:var(--paper); font-weight:700; }
+  .bottombar .ico { font-size:16px; line-height:1; letter-spacing:0; }
+  .medium { font-weight:500; } .semibold { font-weight:600; } .bold { font-weight:700; }
+  .muted { color:#737373; }
+  /* Guide extras */
+  .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; margin-top:1.25rem; }
+  @media(min-width:1024px){ .metrics { grid-template-columns:repeat(4,1fr); } }
+  .metric { border:1px solid var(--line); background:var(--panel); padding:1rem; }
+  .metric.strong { border:2px solid var(--ink); }
+  .metric.dark { background:var(--ink); color:var(--paper); border:2px solid var(--ink); }
+  .metric-label { font-family:'Inter', sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.15em; color:#737373; font-weight:600; margin:0; }
+  .metric.dark .metric-label { color:rgba(251,248,240,.6); }
+  .metric-value { font-family:'Inter', sans-serif; font-size:30px; font-weight:700; margin:6px 0 0; }
+  .funnel { border:1px solid var(--line); background:var(--panel); padding:1.25rem; margin-top:1.5rem; }
+  .funnel-row { display:flex; align-items:center; gap:0.75rem; font-family:'Inter', sans-serif; font-size:14px; margin-bottom:14px; }
+  .funnel-row:last-child { margin-bottom:0; }
+  .funnel-label { width:7rem; flex-shrink:0; font-weight:500; }
+  .funnel-track { flex:1; background:var(--outer); height:1.5rem; }
+  .funnel-fill { height:1.5rem; }
+  .funnel-value { width:6rem; text-align:right; font-weight:600; }
+  .panel { border:1px solid var(--line); background:var(--panel); padding:1rem; margin-top:1.25rem; }
+  @media(min-width:768px){ .panel { padding:1.25rem; } }
+  .table-wrap { overflow-x:auto; margin-top:1rem; }
+  .content table { border-collapse:collapse; width:100%; }
+  .content th { font-family:'Inter', sans-serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; text-align:left; }
+  .content th, .content td { padding:8px 10px; border:none; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .content .day-row { cursor:pointer; }
+  .content .day-row:hover { background:#F1EAD8; }
+  .content .day-row.selected { background:#141310; color:#FBF8F0; }
+  .seg-group { display:flex; align-items:center; margin-top:1.25rem; }
+  .seg-btn { font-family:'Inter', sans-serif; font-weight:600; font-size:13px; padding:8px 18px; border:1.5px solid var(--ink); background:transparent; cursor:pointer; color:var(--ink); }
+  .seg-btn + .seg-btn { border-left:none; }
+  .seg-btn.active { background:var(--ink); color:#FBF8F0; }
+  .bar-row { display:flex; align-items:center; gap:12px; font-family:'Inter', sans-serif; font-size:14px; margin-bottom:12px; }
+  .bar-row:last-child { margin-bottom:0; }
+  .bar-name { width:11rem; flex-shrink:0; font-weight:500; }
+  .bar-track { flex:1; background:var(--outer); height:1.5rem; }
+  .bar-fill { height:1.5rem; }
+  .bar-val { width:4rem; text-align:right; font-weight:600; }
+  .gb-row { font-family:'Inter', sans-serif; font-size:14px; margin-bottom:14px; }
+  .gb-row:last-child { margin-bottom:0; }
+  .gb-head { display:flex; justify-content:space-between; }
+  .gb-head .muted { color:#737373; }
+  .gb-track { background:var(--outer); height:1rem; margin-top:4px; }
+  .gb-fill { height:1rem; }
+  .sw { display:inline-block; width:12px; height:12px; vertical-align:middle; margin-right:4px; }
+  .subhead { margin-top:2rem; }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+  <div class="masthead-block">
+    <a href="./" class="masthead">🌉 Bombay Analytics</a>
+    <p class="tagline">India's Community for Credit &amp; Lending Analytics Professionals</p>
+  </div>
+
+  <nav class="mainnav rule-double">
+    <div class="mainnav-row">
+      <a href="./" class="muted">Home</a>
+      <a href="approval-rate-analysis.html" class="active">Approval Rate</a>
+      <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink btn-small">Join</a>
+    </div>
+  </nav>
+  <div class="rule-single"></div>
+
+  <main class="content">
+    <p class="kicker-sm">Guide 01 · Funnel Monitoring</p>
+    <h1 class="headline">Approval Rate Analysis</h1>
+    <p class="intro">Whenever customers apply for a loan, they are either approved or rejected based on policy. Changes in policy or incoming population change the approval rate — so it must be tracked continuously, and every movement must be located in a segment.</p>
+    <blockquote class="quote">Approval rate is a function of incoming population and underwriting policy.</blockquote>
+    <p class="note">Dataset: <strong>synthetic</strong> — 7 days of decisioned loan applications (10–16 Aug 2024), created only to demonstrate the method. Approval rate = Approved ÷ (Approved + Rejected).</p>
+
+    <!-- Overall metrics -->
+    <section>
+      <h2 class="headline">Overall metrics</h2>
+      <div class="metrics">
+        <div class="metric strong"><p class="metric-label">Applications</p><p class="metric-value" id="mApps">–</p></div>
+        <div class="metric"><p class="metric-label">Approved</p><p class="metric-value" id="mApproved">–</p></div>
+        <div class="metric"><p class="metric-label">Rejected</p><p class="metric-value" id="mRejected">–</p></div>
+        <div class="metric dark"><p class="metric-label">Approval rate</p><p class="metric-value" id="mRate">–</p></div>
+      </div>
+
+      <div class="funnel">
+        <div class="funnel-row"><span class="funnel-label">Applications</span><div class="funnel-track"><div class="funnel-fill" style="width:100%;background:#141310"></div></div><span class="funnel-value" id="fApps">–</span></div>
+        <div class="funnel-row"><span class="funnel-label">Approved</span><div class="funnel-track"><div class="funnel-fill" id="fApprovedBar" style="background:#B9862F"></div></div><span class="funnel-value" id="fApproved">–</span></div>
+        <div class="funnel-row"><span class="funnel-label">Rejected</span><div class="funnel-track"><div class="funnel-fill" id="fRejectedBar" style="background:#8A8171"></div></div><span class="funnel-value" id="fRejected">–</span></div>
+        <p class="fine">Start here. The overall number tells you <em>that</em> something moved — never <em>why</em>.</p>
+      </div>
+    </section>
+
+    <!-- Trend -->
+    <section>
+      <h2 class="headline">1 · Approval rate trend</h2>
+      <ul class="dash-list">
+        <li>- Track approval rate every day. A sudden jump or drop is the first signal of a policy, population or system change.</li>
+        <li>- In this sample, the rate swings between <strong>41.1%</strong> and <strong>48.2%</strong> in one week — wide enough to investigate, segment by segment.</li>
+        <li>- Click any day in the table to inspect it.</li>
+      </ul>
+      <div class="panel"><div id="trendChart"></div>
+      <p id="daySummary" class="note"></p></div>
+      <div class="table-wrap">
+        <table id="dailyTable">
+          <thead><tr><th>Day</th><th>Applications</th><th>Approved</th><th>Rejected</th><th>Approval rate</th><th>Change (pp)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reject reasons -->
+    <section>
+      <h2 class="headline">2 · Reject reasons trend</h2>
+      <ul class="dash-list">
+        <li>- An increase or decrease in any reject reason can highlight a policy change, a population change, or incorrect rejections from system/tech issues.</li>
+        <li>- Here, <strong>Low CIBIL Score</strong> is the largest reason and edges up (32% → 34% of rejects), while <strong>Bureau Derogatory</strong> eases down (30% → 28%).</li>
+      </ul>
+      <div class="panel"><div id="rejectChart"></div></div>
+      <div class="table-wrap">
+        <table id="rejectTable">
+          <thead><tr><th>Reject reason</th><th>Share of rejects</th><th>7-day trend</th><th>First day</th><th>Last day</th><th>Change (pp)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Segment explorer -->
+    <section>
+      <h2 class="headline">3 · Population &amp; segment analysis</h2>
+      <p>One dataset, three questions: Who is coming in? Who is getting approved? And what is the approval rate inside each segment?</p>
+      <div class="seg-group" role="group" aria-label="Choose segment variable">
+        <button class="seg-btn active" id="btnAge" onclick="setSegment('age')">Age</button>
+        <button class="seg-btn" id="btnSalary" onclick="setSegment('salary')">Salary</button>
+      </div>
+      <p id="segmentNote" class="note"></p>
+
+      <h3 class="headline subhead">Incoming population distribution</h3>
+      <ul class="dash-list">
+        <li>- Changes in incoming population affect approval rate and portfolio performance — a new marketing funnel or sourcing partner can shift it overnight.</li>
+        <li>- Ideally, a better incoming population results in a higher approval rate. Compare the first and last day below; the table shows every day.</li>
+      </ul>
+      <div class="panel"><div id="incomingChart"></div>
+      <p class="legend"><span class="sw" style="background:#141310"></span> 10 Aug &nbsp; <span class="sw" style="background:#B9862F"></span> 16 Aug</p></div>
+      <div class="table-wrap"><table id="incomingTable">
+        <thead><tr><th>Segment</th><th>Trend</th><th>First day</th><th>Last day</th><th>Change (pp)</th><th>Reading</th></tr></thead><tbody></tbody>
+      </table></div>
+
+      <h3 class="headline subhead">Approved population distribution</h3>
+      <ul class="dash-list">
+        <li>- This highlights the impact of policy: a good policy approves a higher proportion of good customers.</li>
+        <li>- If the approved population starts deteriorating in quality, it must be highlighted and dealt with appropriately.</li>
+      </ul>
+      <div class="panel"><div id="approvedChart"></div>
+      <p class="legend"><span class="sw" style="background:#141310"></span> 10 Aug &nbsp; <span class="sw" style="background:#B9862F"></span> 16 Aug</p></div>
+      <div class="table-wrap"><table id="approvedTable">
+        <thead><tr><th>Segment</th><th>Trend</th><th>First day</th><th>Last day</th><th>Change (pp)</th><th>Reading</th></tr></thead><tbody></tbody>
+      </table></div>
+
+      <h3 class="headline subhead">Approval rate by segment</h3>
+      <ul class="dash-list">
+        <li>- Segment approval rates show where policy is tight or loose — and which segments actually move the overall rate.</li>
+        <li>- Always read rate with volume: a high rate on a tiny segment changes little.</li>
+      </ul>
+      <div class="panel"><div id="segmentRateChart"></div></div>
+      <div class="table-wrap"><table id="segmentTable">
+        <thead><tr><th>Segment</th><th>Applications</th><th>Approved</th><th>Approval rate</th><th>Share of applications</th></tr></thead><tbody></tbody>
+      </table></div>
+    </section>
+
+    <!-- Takeaways -->
+    <section class="box">
+      <h2 class="headline">The method, in one view</h2>
+      <ul class="dash-list">
+        <li>- Monitor the overall approval rate daily.</li>
+        <li>- Never conclude from the overall rate alone — split by segment.</li>
+        <li>- Watch reject reasons for policy, population and system signals.</li>
+        <li>- Compare incoming vs approved distribution to see what policy is selecting.</li>
+        <li>- Read every rate with its volume.</li>
+      </ul>
+      <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink btn-sm" style="margin-top:1.5rem">Discuss this in the community ↗</a>
+    </section>
+    <p class="tiny">Note: This is a demo with synthetic numbers. Definitions used here: approval rate = approved ÷ decisioned applications in the sample.</p>
+  </main>
+
+  <footer class="site">
+    <div class="rule-double"></div>
+    <div class="foot-row">
+      <p class="masthead">🌉 Bombay Analytics</p>
+      <p>India's Community for Credit &amp; Lending Analytics Professionals</p>
+      <nav class="foot-nav">
+        <a href="./">Home</a>
+        <a href="approval-rate-analysis.html">Approval Rate</a>
+        <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener">Join</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<nav class="bottombar">
+  <a href="./"><span class="ico">🌉</span>Home</a>
+  <a href="approval-rate-analysis.html" class="active"><span class="ico">📚</span>Guide</a>
+  <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener"><span class="ico">💬</span>Join</a>
+</nav>
+
+<script>
+const days = [
+  {date:'10 Aug', approved:486, rejected:614},
+  {date:'11 Aug', approved:512, rejected:598},
+  {date:'12 Aug', approved:468, rejected:642},
+  {date:'13 Aug', approved:535, rejected:575},
+  {date:'14 Aug', approved:498, rejected:622},
+  {date:'15 Aug', approved:452, rejected:648},
+  {date:'16 Aug', approved:521, rejected:589}
+];
+days.forEach(d => { d.total = d.approved + d.rejected; d.rate = d.approved * 100 / d.total; });
+
+const rejectReasons = [
+  {name:'Low CIBIL Score', share:34, trend:[32,33,34,35,34,33,34]},
+  {name:'Bureau Derogatory Found', share:28, trend:[30,29,28,27,28,29,28]},
+  {name:'Other', share:16, trend:[16,16,16,16,16,16,16]},
+  {name:'Age Reject', share:12, trend:[13,12,12,11,12,13,12]},
+  {name:'Location Reject', share:10, trend:[9,10,10,11,10,9,10]}
+];
+
+const segmentData = {
+  age: {
+    note:'Age view: 26–35 is the largest incoming segment and its share rises mid-week; 18–25 carries the lowest approval rate.',
+    segments:[
+      {name:'18 to 25', total:1680, approved:588, incoming:[23,22,21,20,21,23,22], approvedShare:[18,17,16,16,17,18,17]},
+      {name:'26 to 35', total:2480, approved:1240, incoming:[31,32,33,34,33,31,32], approvedShare:[35,36,37,37,36,35,36]},
+      {name:'36 to 45', total:1880, approved:940, incoming:[24,24,24,24,24,24,24], approvedShare:[27,27,27,27,27,27,27]},
+      {name:'46 to 55', total:1120, approved:476, incoming:[14,14,14,14,14,14,14], approvedShare:[14,14,14,14,14,14,14]},
+      {name:'56+', total:600, approved:228, incoming:[8,8,8,8,8,8,8], approvedShare:[6,6,6,6,6,6,6]}
+    ]
+  },
+  salary: {
+    note:'Salary view: approval rate rises steadily with salary band — from 30.0% below ₹15k to 55.0% at ₹51k–75k.',
+    segments:[
+      {name:'< ₹15k', total:1240, approved:372, incoming:[17,16,16,15,16,18,16], approvedShare:[12,11,10,10,11,12,11]},
+      {name:'₹15k to 30k', total:2320, approved:928, incoming:[30,30,30,30,30,29,30], approvedShare:[27,27,27,26,27,26,27]},
+      {name:'₹31k to 50k', total:2080, approved:1040, incoming:[27,27,27,27,27,26,27], approvedShare:[29,30,31,31,30,29,30]},
+      {name:'₹51k to 75k', total:1280, approved:704, incoming:[16,16,16,17,16,16,16], approvedShare:[20,20,20,20,20,20,20]},
+      {name:'₹76k+', total:840, approved:428, incoming:[10,11,11,11,11,11,11], approvedShare:[12,12,12,13,12,13,12]}
+    ]
+  }
+};
+
+const fmt = n => n.toLocaleString('en-IN');
+const INK = '#141310', GOLD = '#B9862F', GREY = '#8A8171';
+
+function lineChart(el, values, labels, highlight) {
+  const w = 720, h = 250, padL = 44, padR = 16, padT = 18, padB = 34;
+  const min = Math.floor(Math.min(...values) - 3), max = Math.ceil(Math.max(...values) + 3);
+  const X = i => padL + i * (w - padL - padR) / (values.length - 1);
+  const Y = v => padT + (max - v) / (max - min) * (h - padT - padB);
+  let s = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;display:block" role="img" aria-label="Approval rate trend chart">`;
+  for (let g = 0; g <= 4; g++) {
+    const v = min + (max - min) * g / 4, y = Y(v);
+    s += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E2DCC8" stroke-width="1"/><text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#77705E" font-family="Inter">${v.toFixed(0)}%</text>`;
+  }
+  s += `<polyline fill="none" stroke="${INK}" stroke-width="2.5" points="${values.map((v, i) => X(i) + ',' + Y(v)).join(' ')}"/>`;
+  values.forEach((v, i) => {
+    const big = i === highlight;
+    s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${big ? 7 : 4.5}" fill="${big ? GOLD : INK}" stroke="#FBF8F0" stroke-width="2"><title>${labels[i]}: ${v.toFixed(1)}%</title></circle>`;
+    s += `<text x="${X(i)}" y="${Y(v) - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="${INK}" font-family="Inter">${v.toFixed(1)}%</text>`;
+    s += `<text x="${X(i)}" y="${h - 10}" text-anchor="middle" font-size="11.5" fill="#77705E" font-family="Inter">${labels[i]}</text>`;
+  });
+  document.getElementById(el).innerHTML = s + '</svg>';
+}
+
+function sparkline(values) {
+  const w = 110, h = 28, min = Math.min(...values) - 1, max = Math.max(...values) + 1;
+  const pts = values.map((v, i) => (6 + i * (w - 12) / (values.length - 1)).toFixed(1) + ',' + (h - 4 - (v - min) / (max - min) * (h - 8)).toFixed(1)).join(' ');
+  return `<svg width="${w}" height="${h}" style="display:inline-block;vertical-align:middle"><polyline fill="none" stroke="${INK}" stroke-width="2" points="${pts}"/></svg>`;
+}
+
+function hBars(el, rows, suffix) {
+  const max = Math.max(...rows.map(r => r.value));
+  document.getElementById(el).innerHTML = rows.map(r => `
+    <div class="bar-row">
+      <span class="bar-name">${r.name}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(r.value / max * 100).toFixed(1)}%;background:${r.color || INK}"></div></div>
+      <span class="bar-val">${r.value.toFixed(1)}${suffix}</span>
+    </div>`).join('');
+}
+
+function groupedBars(el, segments, key) {
+  const max = 40;
+  document.getElementById(el).innerHTML = segments.map(sg => `
+    <div class="gb-row">
+      <div class="gb-head"><span class="medium">${sg.name}</span><span class="muted">${sg[key][0]}% → ${sg[key][6]}%</span></div>
+      <div class="gb-track"><div class="gb-fill" style="width:${(sg[key][0] / max * 100).toFixed(1)}%;background:${INK}"></div></div>
+      <div class="gb-track"><div class="gb-fill" style="width:${(sg[key][6] / max * 100).toFixed(1)}%;background:${GOLD}"></div></div>
+    </div>`).join('');
+}
+
+function reading(trend) {
+  const change = trend[6] - trend[0];
+  const range = Math.max(...trend) - Math.min(...trend);
+  if (Math.abs(change) >= 2) return 'Major change';
+  if (range >= 3) return 'Moved within period';
+  return 'No major change';
+}
+
+function distTable(tableId, segments, key) {
+  document.querySelector('#' + tableId + ' tbody').innerHTML = segments.map(sg => {
+    const change = sg[key][6] - sg[key][0];
+    return `<tr><td class="medium">${sg.name}</td><td>${sparkline(sg[key])}</td><td>${sg[key][0]}%</td><td>${sg[key][6]}%</td><td>${change > 0 ? '+' : ''}${change} pp</td><td>${reading(sg[key])}</td></tr>`;
+  }).join('');
+}
+
+let selectedDay = -1;
+function renderDaily() {
+  lineChart('trendChart', days.map(d => d.rate), days.map(d => d.date), selectedDay);
+  document.querySelector('#dailyTable tbody').innerHTML = days.map((d, i) => {
+    const chg = i === 0 ? null : d.rate - days[i - 1].rate;
+    return `<tr class="day-row ${i === selectedDay ? 'selected' : ''}" onclick="selectDay(${i})"><td class="medium">${d.date} 2024</td><td>${fmt(d.total)}</td><td>${fmt(d.approved)}</td><td>${fmt(d.rejected)}</td><td class="semibold">${d.rate.toFixed(2)}%</td><td>${chg === null ? '—' : (chg > 0 ? '+' : '') + chg.toFixed(2)}</td></tr>`;
+  }).join('');
+  const el = document.getElementById('daySummary');
+  if (selectedDay >= 0) {
+    const d = days[selectedDay];
+    el.textContent = `${d.date} 2024: ${fmt(d.total)} applications · ${fmt(d.approved)} approved · approval rate ${d.rate.toFixed(2)}%.`;
+  } else {
+    el.textContent = 'Tip: click a row to pin a day.';
+  }
+}
+function selectDay(i) { selectedDay = (selectedDay === i) ? -1 : i; renderDaily(); }
+
+function setSegment(key) {
+  const data = segmentData[key];
+  document.getElementById('btnAge').classList.toggle('active', key === 'age');
+  document.getElementById('btnSalary').classList.toggle('active', key === 'salary');
+  document.getElementById('segmentNote').textContent = data.note;
+  groupedBars('incomingChart', data.segments, 'incoming');
+  groupedBars('approvedChart', data.segments, 'approvedShare');
+  distTable('incomingTable', data.segments, 'incoming');
+  distTable('approvedTable', data.segments, 'approvedShare');
+  hBars('segmentRateChart', data.segments.map(sg => ({ name: sg.name, value: sg.approved * 100 / sg.total, color: GOLD })), '%');
+  const totalApps = data.segments.reduce((a, sg) => a + sg.total, 0);
+  document.querySelector('#segmentTable tbody').innerHTML = data.segments.map(sg => `
+    <tr><td class="medium">${sg.name}</td><td>${fmt(sg.total)}</td><td>${fmt(sg.approved)}</td><td class="semibold">${(sg.approved * 100 / sg.total).toFixed(2)}%</td><td>${(sg.total * 100 / totalApps).toFixed(1)}%</td></tr>`).join('');
+}
+
+// Overall metrics
+const T = days.reduce((a, d) => ({ apps: a.apps + d.total, approved: a.approved + d.approved, rejected: a.rejected + d.rejected }), { apps: 0, approved: 0, rejected: 0 });
+document.getElementById('mApps').textContent = fmt(T.apps);
+document.getElementById('mApproved').textContent = fmt(T.approved);
+document.getElementById('mRejected').textContent = fmt(T.rejected);
+document.getElementById('mRate').textContent = (T.approved * 100 / T.apps).toFixed(2) + '%';
+document.getElementById('fApps').textContent = fmt(T.apps) + ' · 100%';
+document.getElementById('fApproved').textContent = fmt(T.approved) + ' · ' + (T.approved * 100 / T.apps).toFixed(1) + '%';
+document.getElementById('fRejected').textContent = fmt(T.rejected) + ' · ' + (T.rejected * 100 / T.apps).toFixed(1) + '%';
+document.getElementById('fApprovedBar').style.width = (T.approved * 100 / T.apps) + '%';
+document.getElementById('fRejectedBar').style.width = (T.rejected * 100 / T.apps) + '%';
+
+hBars('rejectChart', rejectReasons.map(r => ({ name: r.name, value: r.share, color: r.name === 'Low CIBIL Score' ? GOLD : INK })), '%');
+document.querySelector('#rejectTable tbody').innerHTML = rejectReasons.map(r => {
+  const change = r.trend[6] - r.trend[0];
+  return `<tr><td class="medium">${r.name}</td><td>${r.share}%</td><td>${sparkline(r.trend)}</td><td>${r.trend[0]}%</td><td>${r.trend[6]}%</td><td>${change > 0 ? '+' : ''}${change} pp</td></tr>`;
+}).join('');
+
+renderDaily();
+setSegment('age');
+</script>
+</body>
+</html>

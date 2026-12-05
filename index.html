@@ -3,134 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bombay Analytics — India's Community for Credit & Lending Analytics Professionals</title>
+<title>Bombay Analytics — India's Community for Credit &amp; Lending Analytics Professionals</title>
 <meta name="description" content="Bombay Analytics is India's community for credit & lending analytics professionals.">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#141310; --paper:#FBF8F0; --line:#CFC6AF; }
-  body { font-family:'Lora', Georgia, serif; background:#EFE9DA; color:var(--ink); }
-  .masthead { font-family:'Playfair Display', serif; }
-  .headline { font-family:'Playfair Display', serif; }
-  .kicker { font-family:'Inter', sans-serif; letter-spacing:.26em; }
+  :root {
+    --ink:#141310; --paper:#FBF8F0; --outer:#EFE9DA; --line:#CFC6AF; --border:#D8D0BA;
+    --gold:#B9862F; --muted:#77705E; --panel:#FDFCF9; --grey:#8A8171;
+    --nc-font-sans:'Lora', Georgia, serif;
+    --nc-tx-1:#141310; --nc-tx-2:#57534E;
+    --nc-bg-1:#FBF8F0; --nc-bg-2:#F1EAD8; --nc-bg-3:#EFE9DA;
+    --nc-lk-1:#141310; --nc-lk-2:#141310; --nc-lk-tx:#FBF8F0;
+    --nc-ac-1:#141310; --nc-ac-tx:#FBF8F0;
+    --nc-d-tx-1:#141310; --nc-d-tx-2:#57534E;
+    --nc-d-bg-1:#FBF8F0; --nc-d-bg-2:#F1EAD8; --nc-d-bg-3:#EFE9DA;
+    --nc-d-lk-1:#141310; --nc-d-lk-2:#141310; --nc-d-lk-tx:#FBF8F0;
+    --nc-d-ac-1:#141310; --nc-d-ac-tx:#FBF8F0;
+  }
+  body { background:var(--outer); max-width:none; padding:1rem 0.75rem; }
+  @media(min-width:768px){ body { padding:2rem 1rem; } }
+  @media(max-width:767px){ body { padding-bottom:64px; } }
+  .paper { max-width:56rem; margin:0 auto; background:var(--paper); border:1px solid var(--border); box-shadow:0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); padding:1.5rem 1.25rem; }
+  @media(min-width:768px){ .paper { padding:2rem 2.5rem; } }
+  .masthead, .headline { font-family:'Playfair Display', Georgia, serif; }
+  .masthead { font-size:38px; line-height:1; font-weight:900; letter-spacing:-0.02em; margin:0; text-decoration:none; color:var(--ink); }
+  @media(min-width:768px){ .masthead { font-size:58px; } }
+  h2.headline { font-size:30px; line-height:1.15; font-weight:800; margin:0; }
+  @media(min-width:768px){ h2.headline { font-size:36px; } }
+  .kicker { font-family:'Inter', sans-serif; letter-spacing:.24em; text-transform:uppercase; }
   .sans { font-family:'Inter', sans-serif; }
+  .masthead-block { text-align:center; padding-top:0.75rem; }
+  .tagline { margin:0.75rem 0 0; font-size:16px; color:#404040; }
+  @media(min-width:768px){ .tagline { font-size:18px; } }
   .rule-double { border-top:3px solid var(--ink); position:relative; }
   .rule-double::after { content:''; position:absolute; top:2px; left:0; right:0; border-top:1px solid var(--ink); }
-  .cols2 { column-count:1; } @media(min-width:768px){ .cols2 { column-count:2; column-gap:2.2rem; column-rule:1px solid var(--line); } }
-  @media (max-width:767px){ body { padding-bottom:64px; } }
+  .rule-single { border-bottom:1px solid var(--ink); margin-top:0.5rem; }
+  .mainnav { margin-top:1.5rem; }
+  .mainnav-row { display:flex; align-items:center; justify-content:center; gap:2.5rem; padding-top:0.75rem; padding-bottom:0.25rem; }
+  .mainnav a { font-family:'Inter', sans-serif; letter-spacing:.26em; text-transform:uppercase; font-size:11px; font-weight:600; text-decoration:none; color:var(--ink); }
+  @media(min-width:768px){ .mainnav a { font-size:12px; } }
+  .mainnav a.active { border-bottom:2px solid var(--ink); padding-bottom:2px; }
+  .mainnav a.muted { color:#737373; }
+  .mainnav a.muted:hover { color:var(--ink); }
+  section { margin-top:2.5rem; }
+  .content p { font-size:16.5px; line-height:1.8; margin:0.75rem 0 0; }
+  .content h2 + p { margin-top:1rem; }
+  .cols2 { column-count:1; }
+  @media(min-width:768px){ .cols2 { column-count:2; column-gap:2.2rem; column-rule:1px solid var(--line); } }
+  .content .cols2 p { font-size:15.5px; }
+  .pills { display:flex; flex-wrap:wrap; gap:0.5rem; list-style:none; padding:0; margin:1.5rem 0 0; }
+  .pills li { border:1px solid var(--ink); padding:0.375rem 1rem; font-size:14px; font-weight:500; font-family:'Inter', sans-serif; margin:0; }
+  .dash-list { list-style:none; padding-left:0; margin:1rem 0 0; }
+  .dash-list li { margin-top:0.625rem; font-size:15.5px; line-height:1.8; }
+  .dash-list li:first-child { margin-top:0; }
+  .quote { border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); border-left:none; border-right:none; padding:1rem 0; margin:1.75rem 0 0; text-align:center; font-family:'Playfair Display', Georgia, serif; font-style:italic; font-weight:600; font-size:20px; line-height:1.4; }
+  @media(min-width:768px){ .quote { font-size:24px; } }
+  .box { border:2px solid var(--ink); padding:1.25rem; }
+  @media(min-width:768px){ .box { padding:1.75rem; } }
+  .people { display:grid; gap:1rem; margin-top:1.5rem; }
+  @media(min-width:768px){ .people { grid-template-columns:1fr 1fr; } }
+  .person { border:1px solid var(--line); background:var(--panel); padding:1.5rem; }
+  .person p { font-size:17px; margin:0; }
+  .person .bio { font-size:15px; color:#404040; line-height:1.6; margin:0.75rem 0 0; }
+  .person-name { font-weight:700; text-underline-offset:4px; padding:0 2px; }
+  .person-name:hover { background:var(--ink); color:var(--paper); text-decoration:none; }
+  .chip { display:inline-block; font-family:'Inter', sans-serif; font-size:10px; letter-spacing:.24em; text-transform:uppercase; padding:2px 8px; margin-top:0.5rem; }
+  .chip-dark { background:var(--ink); color:var(--paper); }
+  .chip-line { border:1px solid var(--ink); }
+  .btn-ink { display:inline-block; background:var(--ink); color:var(--paper); font-family:'Inter', sans-serif; font-weight:600; text-decoration:none; padding:0.875rem 2.25rem; }
+  .btn-ink:hover { background:#262626; color:var(--paper); }
+  .btn-small { padding:0.375rem 1rem; margin:-0.25rem 0; }
+  .join-cta { margin-top:3rem; text-align:center; }
+  footer.site { margin-top:3rem; }
+  .foot-row { display:flex; flex-direction:column; align-items:center; gap:0.625rem; padding-top:1rem; font-size:13px; color:#525252; text-align:center; }
+  .foot-row p { font-size:13px; margin:0; }
+  @media(min-width:768px){ .foot-row { flex-direction:row; justify-content:space-between; text-align:left; } }
+  .foot-row .masthead { font-size:16px; font-weight:700; letter-spacing:0; }
+  .foot-nav { display:flex; gap:1.25rem; font-family:'Inter', sans-serif; font-weight:500; }
+  .foot-nav a { text-decoration:none; color:#525252; }
+  .foot-nav a:hover { color:var(--ink); }
+  .bottombar { display:grid; grid-template-columns:repeat(3,1fr); position:fixed; bottom:0; left:0; right:0; z-index:40; background:var(--ink); color:var(--paper); height:3.5rem; padding-bottom:env(safe-area-inset-bottom); }
+  @media(min-width:768px){ .bottombar { display:none; } }
+  .bottombar a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-family:'Inter', sans-serif; font-size:9px; letter-spacing:.24em; text-transform:uppercase; text-decoration:none; color:rgba(251,248,240,.6); }
+  .bottombar a.active { color:var(--paper); font-weight:700; }
+  .bottombar .ico { font-size:16px; line-height:1; letter-spacing:0; }
 </style>
 </head>
-<body class="py-4 md:py-8 px-3 md:px-4">
+<body>
 
-<div class="max-w-4xl mx-auto bg-[#FBF8F0] shadow-xl border border-[#D8D0BA] px-5 md:px-10 py-6 md:py-8">
+<div class="paper">
 
   <!-- Masthead -->
-  <div class="text-center pt-3">
-    <h1 class="masthead font-black text-[38px] md:text-[58px] leading-none tracking-tight">🌉 Bombay Analytics</h1>
-    <p class="mt-3 text-[16px] md:text-lg text-neutral-700">India's Community for Credit &amp; Lending Analytics Professionals</p>
+  <div class="masthead-block">
+    <h1 class="masthead">🌉 Bombay Analytics</h1>
+    <p class="tagline">India's Community for Credit &amp; Lending Analytics Professionals</p>
   </div>
 
   <!-- Navigation -->
-  <nav class="rule-double mt-6">
-    <div class="flex items-center justify-center gap-10 pt-3 pb-1 kicker text-[11px] md:text-xs uppercase font-semibold">
-      <a href="./" class="border-b-2 border-[#141310] pb-0.5">Home</a>
-      <a href="knowledge-base/" class="text-neutral-500 hover:text-[#141310] transition">Knowledge Base</a>
-      <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="bg-[#141310] text-[#FBF8F0] px-4 py-1.5 -my-1 hover:bg-neutral-800 transition">Join</a>
+  <nav class="mainnav rule-double">
+    <div class="mainnav-row">
+      <a href="./" class="active">Home</a>
+      <a href="approval-rate-analysis.html" class="muted">Approval Rate</a>
+      <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink btn-small">Join</a>
     </div>
   </nav>
-  <div class="border-b border-[#141310] mt-2"></div>
+  <div class="rule-single"></div>
 
-  <!-- Our Aim -->
-  <section class="pt-9">
-    <h2 class="headline font-extrabold text-3xl md:text-4xl">Our Aim</h2>
-    <p class="mt-4 text-[16.5px] leading-[1.8] max-w-3xl">Our aim is to empower lending analytics teams &amp; community by providing a platform where people can come together and <strong>network, discuss ideas, trends, methods and best practices</strong> used in their day-to-day work!</p>
-    <ul class="mt-6 flex flex-wrap gap-2 sans">
-      <li class="border border-[#141310] px-4 py-1.5 text-sm font-medium">Niche community</li>
-      <li class="border border-[#141310] px-4 py-1.5 text-sm font-medium">Real conversations</li>
-      <li class="border border-[#141310] px-4 py-1.5 text-sm font-medium">Right people</li>
-      <li class="border border-[#141310] px-4 py-1.5 text-sm font-medium">Career growth</li>
-      <li class="border border-[#141310] px-4 py-1.5 text-sm font-medium">No noise</li>
-      <li class="border border-[#141310] px-4 py-1.5 text-sm font-medium">No generic finance talk</li>
-    </ul>
-  </section>
-
-  <!-- This is for you -->
-  <section class="mt-10 border-2 border-[#141310] p-5 md:p-7">
-    <h2 class="headline font-extrabold text-2xl md:text-3xl">This is for you</h2>
-    <p class="mt-3 text-[16.5px] leading-[1.8]">If you work in credit risk underwriting, risk analytics, collections analytics, lending portfolio management or lending strategy at a bank, NBFC, fintech or a credit bureau!</p>
-  </section>
-
-  <!-- Why are we doing this? -->
-  <section class="mt-10">
-    <h2 class="headline font-extrabold text-3xl md:text-4xl">Why are we doing this?</h2>
-    <div class="cols2 mt-5 text-[15.5px] leading-[1.8]">
-      <p>Credit risk domain sits at the intersection of <strong>data science, statistics, finance and macro and micro-economic policies</strong> and it's evolving fast.</p>
-      <p class="mt-4">Yet most knowledge stays inside company walls, hiring happens through cold applications, and professionals rarely know who else is solving the same problems. We're trying to change that.</p>
-      <ul class="mt-4 space-y-2.5">
-        <li>- To bring people closer in the niche of credit analytics.</li>
-        <li>- The domain is evolving and sits at the intersection of tech, analytics and economic trends.</li>
-        <li>- Connecting right people together will result in better portfolio &amp; risk management.</li>
-        <li>- Networking will lead to better hiring and career growth for everyone!</li>
+  <main class="content">
+    <!-- Our Aim -->
+    <section>
+      <h2 class="headline">Our Aim</h2>
+      <p>Our aim is to empower lending analytics teams &amp; community by providing a platform where people can come together and <strong>network, discuss ideas, trends, methods and best practices</strong> used in their day-to-day work!</p>
+      <ul class="pills">
+        <li>Niche community</li>
+        <li>Real conversations</li>
+        <li>Right people</li>
+        <li>Career growth</li>
+        <li>No noise</li>
+        <li>No generic finance talk</li>
       </ul>
-    </div>
-    <blockquote class="mt-7 border-y-2 border-[#141310] py-4 headline italic font-semibold text-xl md:text-2xl text-center leading-snug">
-      "That's why we are building this platform around community of people belonging to the lending analytics domain!"
-    </blockquote>
-  </section>
+    </section>
 
-  <!-- Why Bombay? -->
-  <section class="mt-10">
-    <h2 class="headline font-extrabold text-3xl md:text-4xl">Why Bombay?</h2>
-    <p class="mt-4 text-[16.5px] leading-[1.8]">Bombay welcomes everyone, also it's the financial capital of India.</p>
-    <p class="mt-3 text-[16.5px] leading-[1.8]">It's just in the name. Our members are spread across <strong>India</strong>.</p>
-  </section>
+    <!-- This is for you -->
+    <section class="box">
+      <h2 class="headline">This is for you</h2>
+      <p>If you work in credit risk underwriting, risk analytics, collections analytics, lending portfolio management or lending strategy at a bank, NBFC, fintech or a credit bureau!</p>
+    </section>
 
-  <!-- Who are we? -->
-  <section class="mt-10">
-    <h2 class="headline font-extrabold text-3xl md:text-4xl">Who are we?</h2>
-    <div class="grid md:grid-cols-2 gap-4 mt-6">
-      <div class="border border-[#CFC6AF] bg-white/50 p-6">
-        <p class="text-[17px]"><a href="https://in.linkedin.com/in/5hu3hendu" target="_blank" rel="noopener" class="font-bold underline decoration-1 underline-offset-4 hover:bg-[#141310] hover:text-[#FBF8F0] transition px-0.5">Shubhendu Singh</a></p>
-        <span class="inline-block kicker text-[10px] uppercase bg-[#141310] text-[#FBF8F0] px-2 py-0.5 mt-2">Community Lead</span>
-        <p class="text-[15px] text-neutral-700 mt-3 leading-relaxed">Working in Credit Risk Analytics domain since 2018, currently with Deloitte.</p>
+    <!-- Why are we doing this? -->
+    <section>
+      <h2 class="headline">Why are we doing this?</h2>
+      <div class="cols2">
+        <p>Credit risk domain sits at the intersection of <strong>data science, statistics, finance and macro and micro-economic policies</strong> and it's evolving fast.</p>
+        <p>Yet most knowledge stays inside company walls, hiring happens through cold applications, and professionals rarely know who else is solving the same problems. We're trying to change that.</p>
+        <ul class="dash-list">
+          <li>- To bring people closer in the niche of credit analytics.</li>
+          <li>- The domain is evolving and sits at the intersection of tech, analytics and economic trends.</li>
+          <li>- Connecting right people together will result in better portfolio &amp; risk management.</li>
+          <li>- Networking will lead to better hiring and career growth for everyone!</li>
+        </ul>
       </div>
-      <div class="border border-[#CFC6AF] bg-white/50 p-6">
-        <p class="text-[17px]"><a href="https://www.linkedin.com/in/vridhhi-jaain-1b919122a/" target="_blank" rel="noopener" class="font-bold underline decoration-1 underline-offset-4 hover:bg-[#141310] hover:text-[#FBF8F0] transition px-0.5">Vridhhi Jaain</a></p>
-        <span class="inline-block kicker text-[10px] uppercase border border-[#141310] px-2 py-0.5 mt-2">Community Moderator</span>
-        <p class="text-[15px] text-neutral-700 mt-3 leading-relaxed">MBA from Delhi School of Economics, handling community growth and creative initiatives!</p>
-      </div>
-    </div>
-  </section>
+      <blockquote class="quote">"That's why we are building this platform around community of people belonging to the lending analytics domain!"</blockquote>
+    </section>
 
-  <!-- Join -->
-  <section class="mt-12 text-center">
-    <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="inline-block bg-[#141310] text-[#FBF8F0] sans font-semibold px-9 py-3.5 hover:bg-neutral-800 transition">Join on WhatsApp ↗</a>
-  </section>
+    <!-- Why Bombay? -->
+    <section>
+      <h2 class="headline">Why Bombay?</h2>
+      <p>Bombay welcomes everyone, also it's the financial capital of India.</p>
+      <p>It's just in the name. Our members are spread across <strong>India</strong>.</p>
+    </section>
+
+    <!-- Who are we? -->
+    <section>
+      <h2 class="headline">Who are we?</h2>
+      <div class="people">
+        <div class="person">
+          <p><a href="https://in.linkedin.com/in/5hu3hendu" target="_blank" rel="noopener" class="person-name">Shubhendu Singh</a></p>
+          <span class="chip chip-dark">Community Lead</span>
+          <p class="bio">Working in Credit Risk Analytics domain since 2018, currently with Deloitte.</p>
+        </div>
+        <div class="person">
+          <p><a href="https://www.linkedin.com/in/vridhhi-jaain-1b919122a/" target="_blank" rel="noopener" class="person-name">Vridhhi Jaain</a></p>
+          <span class="chip chip-line">Community Moderator</span>
+          <p class="bio">MBA from Delhi School of Economics, handling community growth and creative initiatives!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section class="join-cta">
+      <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink">Join on WhatsApp ↗</a>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="mt-12">
+  <footer class="site">
     <div class="rule-double"></div>
-    <div class="pt-4 flex flex-col md:flex-row items-center justify-between gap-2.5 text-[13px] text-neutral-600">
-      <p class="masthead font-bold text-[#141310] text-base">🌉 Bombay Analytics</p>
+    <div class="foot-row">
+      <p class="masthead">🌉 Bombay Analytics</p>
       <p>India's Community for Credit &amp; Lending Analytics Professionals</p>
-      <nav class="sans font-medium flex gap-5">
-        <a href="./" class="hover:text-[#141310]">Home</a>
-        <a href="knowledge-base/" class="hover:text-[#141310]">Knowledge Base</a>
-        <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="hover:text-[#141310]">Join</a>
+      <nav class="foot-nav">
+        <a href="./">Home</a>
+        <a href="approval-rate-analysis.html">Approval Rate</a>
+        <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener">Join</a>
       </nav>
     </div>
   </footer>
 </div>
 
 <!-- Mobile bottom bar -->
-<nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#141310] text-[#FBF8F0]" style="padding-bottom: env(safe-area-inset-bottom);">
-  <div class="grid grid-cols-3 h-14 kicker text-[9px] uppercase">
-    <a href="./" class="flex flex-col items-center justify-center gap-0.5 font-bold"><span class="text-base leading-none">🌉</span>Home</a>
-    <a href="knowledge-base/" class="flex flex-col items-center justify-center gap-0.5 text-white/60"><span class="text-base leading-none">📚</span>Knowledge</a>
-    <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-0.5 text-white/60"><span class="text-base leading-none">💬</span>Join</a>
-  </div>
+<nav class="bottombar">
+  <a href="./" class="active"><span class="ico">🌉</span>Home</a>
+  <a href="approval-rate-analysis.html"><span class="ico">📚</span>Guide</a>
+  <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener"><span class="ico">💬</span>Join</a>
 </nav>
 
 </body>
