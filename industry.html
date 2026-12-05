@@ -107,6 +107,9 @@
   .content thead th:first-child { z-index:2; }
   .content tbody tr:nth-child(odd) td:first-child { background:var(--nc-bg-1); }
   .content tbody tr:nth-child(even) td:first-child { background:var(--nc-bg-2); }
+@media(max-width:767px){
+    .content th, .content td { font-size:13px; padding:0.375rem 0.5rem; }
+  }
 </style>
 </head>
 <body>
@@ -136,7 +139,7 @@
   <main class="content">
     <section>
       <h2 class="headline">Industry</h2>
-      <p class="asof">Figures as of Q2 FY27 (quarter ended 30 Sep 2026). A dash means the figure is not published.</p>
+      <p class="asof">Figures as of Q2 FY27 (quarter ended 30 Sep 2026). Book size in ₹ lakh crore. A dash means the figure is not published.</p>
       <div class="tabs" role="tablist" aria-label="Industry categories">
         <button type="button" class="tab-btn" role="tab" id="tab-banks" aria-selected="true" aria-controls="panel-banks">Banks</button>
         <button type="button" class="tab-btn" role="tab" id="tab-coop" aria-selected="false" aria-controls="panel-coop" tabindex="-1">Cooperative Banks</button>
@@ -146,52 +149,52 @@
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-banks" aria-labelledby="tab-banks">
         <div class="table-wrap"><table>
-          <thead><tr><th>Name</th><th>Book Size (₹ Cr)</th><th>GNPA %</th><th>NIM %</th><th>RoA %</th><th>Office City</th><th>Contact Person</th></tr></thead>
+          <thead><tr><th>Name</th><th>Book (₹ L Cr)</th><th>GNPA %</th><th>NIM %</th><th>RoA %</th><th>Office City</th><th>Contact Person</th></tr></thead>
           <tbody>
-          <tr><td>Bank of Baroda</td><td>1,512,448</td><td>1.78</td><td>2.74</td><td>1.26</td><td>Vadodara</td><td></td></tr>
-          <tr><td>Bank of India</td><td>855,071</td><td>1.60</td><td>2.47</td><td>1.01</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Bank of Maharashtra</td><td>329,359</td><td>1.25</td><td>3.86</td><td>2.02</td><td>Pune</td><td></td></tr>
-          <tr><td>Canara Bank</td><td>1,375,060</td><td>1.33</td><td>2.55</td><td>1.04</td><td>Bengaluru</td><td></td></tr>
-          <tr><td>Central Bank of India</td><td>381,032</td><td>2.39</td><td>3.01</td><td>1.03</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Indian Bank</td><td>721,982</td><td>1.61</td><td>3.31</td><td>1.31</td><td>Chennai</td><td></td></tr>
-          <tr><td>Indian Overseas Bank</td><td>345,650</td><td>1.19</td><td>3.37</td><td>1.53</td><td>Chennai</td><td></td></tr>
-          <tr><td>Punjab &amp; Sind Bank</td><td>125,919</td><td>2.09</td><td>2.77</td><td>0.88</td><td>New Delhi</td><td></td></tr>
-          <tr><td>Punjab National Bank</td><td>1,341,194</td><td>2.55</td><td>2.58</td><td>1.05</td><td>New Delhi</td><td></td></tr>
-          <tr><td>State Bank of India</td><td>5,208,344</td><td>1.39</td><td>2.94</td><td>1.19</td><td>Mumbai</td><td></td></tr>
-          <tr><td>UCO Bank</td><td>287,690</td><td>1.96</td><td>3.00</td><td>0.80</td><td>Kolkata</td><td></td></tr>
-          <tr><td>Union Bank of India</td><td>1,155,876</td><td>2.42</td><td>2.86</td><td>1.38</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Axis Bank</td><td>1,384,600</td><td>1.16</td><td>3.36</td><td>1.38</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Bandhan Bank</td><td>158,369</td><td>3.10</td><td>6.10</td><td>1.20</td><td>Kolkata</td><td></td></tr>
-          <tr><td>CSB Bank</td><td>42,383</td><td>1.58</td><td>3.81</td><td>1.29</td><td>Thrissur</td><td></td></tr>
-          <tr><td>City Union Bank</td><td>72,442</td><td>1.44</td><td>3.87</td><td>1.62</td><td>Kumbakonam</td><td></td></tr>
+          <tr><td>Bank of Baroda</td><td>15.12</td><td>1.78</td><td>2.74</td><td>1.26</td><td>Vadodara</td><td></td></tr>
+          <tr><td>Bank of India</td><td>8.55</td><td>1.60</td><td>2.47</td><td>1.01</td><td>Mumbai</td><td></td></tr>
+          <tr><td>Bank of Maharashtra</td><td>3.29</td><td>1.25</td><td>3.86</td><td>2.02</td><td>Pune</td><td></td></tr>
+          <tr><td>Canara Bank</td><td>13.75</td><td>1.33</td><td>2.55</td><td>1.04</td><td>Bengaluru</td><td></td></tr>
+          <tr><td>Central Bank of India</td><td>3.81</td><td>2.39</td><td>3.01</td><td>1.03</td><td>Mumbai</td><td></td></tr>
+          <tr><td>Indian Bank</td><td>7.22</td><td>1.61</td><td>3.31</td><td>1.31</td><td>Chennai</td><td></td></tr>
+          <tr><td>Indian Overseas Bank</td><td>3.46</td><td>1.19</td><td>3.37</td><td>1.53</td><td>Chennai</td><td></td></tr>
+          <tr><td>Punjab &amp; Sind Bank</td><td>1.26</td><td>2.09</td><td>2.77</td><td>0.88</td><td>New Delhi</td><td></td></tr>
+          <tr><td>Punjab National Bank</td><td>13.41</td><td>2.55</td><td>2.58</td><td>1.05</td><td>New Delhi</td><td></td></tr>
+          <tr><td>State Bank of India</td><td>52.08</td><td>1.39</td><td>2.94</td><td>1.19</td><td>Mumbai</td><td></td></tr>
+          <tr><td>UCO Bank</td><td>2.88</td><td>1.96</td><td>3.00</td><td>0.80</td><td>Kolkata</td><td></td></tr>
+          <tr><td>Union Bank of India</td><td>11.56</td><td>2.42</td><td>2.86</td><td>1.38</td><td>Mumbai</td><td></td></tr>
+          <tr><td>Axis Bank</td><td>13.85</td><td>1.16</td><td>3.36</td><td>1.38</td><td>Mumbai</td><td></td></tr>
+          <tr><td>Bandhan Bank</td><td>1.58</td><td>3.10</td><td>6.10</td><td>1.20</td><td>Kolkata</td><td></td></tr>
+          <tr><td>CSB Bank</td><td>0.42</td><td>1.58</td><td>3.81</td><td>1.29</td><td>Thrissur</td><td></td></tr>
+          <tr><td>City Union Bank</td><td>0.72</td><td>1.44</td><td>3.87</td><td>1.62</td><td>Kumbakonam</td><td></td></tr>
           <tr><td>DCB Bank</td><td>—</td><td>2.29</td><td>3.25</td><td>1.03</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Dhanlaxmi Bank</td><td>15,948</td><td>1.76</td><td>3.61</td><td>0.85</td><td>Thrissur</td><td></td></tr>
-          <tr><td>Federal Bank</td><td>301,688</td><td>1.32</td><td>3.32</td><td>1.32</td><td>Kochi</td><td></td></tr>
-          <tr><td>HDFC Bank</td><td>3,219,500</td><td>1.11</td><td>3.16</td><td>1.78</td><td>Mumbai</td><td></td></tr>
-          <tr><td>ICICI Bank</td><td>1,850,000</td><td>1.20</td><td>4.18</td><td>2.26</td><td>Mumbai</td><td></td></tr>
-          <tr><td>IDBI Bank</td><td>276,932</td><td>2.12</td><td>4.11</td><td>1.83</td><td>Mumbai</td><td></td></tr>
-          <tr><td>IDFC FIRST Bank</td><td>346,913</td><td>1.32</td><td>5.58</td><td>0.93</td><td>Mumbai</td><td></td></tr>
+          <tr><td>Dhanlaxmi Bank</td><td>0.16</td><td>1.76</td><td>3.61</td><td>0.85</td><td>Thrissur</td><td></td></tr>
+          <tr><td>Federal Bank</td><td>3.02</td><td>1.32</td><td>3.32</td><td>1.32</td><td>Kochi</td><td></td></tr>
+          <tr><td>HDFC Bank</td><td>32.20</td><td>1.11</td><td>3.16</td><td>1.78</td><td>Mumbai</td><td></td></tr>
+          <tr><td>ICICI Bank</td><td>18.50</td><td>1.20</td><td>4.18</td><td>2.26</td><td>Mumbai</td><td></td></tr>
+          <tr><td>IDBI Bank</td><td>2.77</td><td>2.12</td><td>4.11</td><td>1.83</td><td>Mumbai</td><td></td></tr>
+          <tr><td>IDFC FIRST Bank</td><td>3.47</td><td>1.32</td><td>5.58</td><td>0.93</td><td>Mumbai</td><td></td></tr>
           <tr><td>IndusInd Bank</td><td>—</td><td>2.73</td><td>3.23</td><td>0.87</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Jammu &amp; Kashmir Bank</td><td>133,551</td><td>2.23</td><td>3.17</td><td>1.07</td><td>Srinagar</td><td></td></tr>
-          <tr><td>Karnataka Bank</td><td>92,015</td><td>2.27</td><td>3.17</td><td>1.26</td><td>Mangaluru</td><td></td></tr>
-          <tr><td>Karur Vysya Bank</td><td>111,589</td><td>0.69</td><td>4.26</td><td>2.10</td><td>Karur</td><td></td></tr>
+          <tr><td>Jammu &amp; Kashmir Bank</td><td>1.34</td><td>2.23</td><td>3.17</td><td>1.07</td><td>Srinagar</td><td></td></tr>
+          <tr><td>Karnataka Bank</td><td>0.92</td><td>2.27</td><td>3.17</td><td>1.26</td><td>Mangaluru</td><td></td></tr>
+          <tr><td>Karur Vysya Bank</td><td>1.12</td><td>0.69</td><td>4.26</td><td>2.10</td><td>Karur</td><td></td></tr>
           <tr><td>Kotak Mahindra Bank</td><td>—</td><td>1.04</td><td>4.31</td><td>1.92</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Nainital Bank</td><td>5,624</td><td>4.97</td><td>—</td><td>—</td><td>Nainital</td><td></td></tr>
-          <tr><td>RBL Bank</td><td>143,350</td><td>1.02</td><td>4.61</td><td>0.92</td><td>Mumbai</td><td></td></tr>
-          <tr><td>South Indian Bank</td><td>109,517</td><td>1.24</td><td>3.33</td><td>1.08</td><td>Thrissur</td><td></td></tr>
-          <tr><td>Tamilnad Mercantile Bank</td><td>60,691</td><td>0.61</td><td>4.19</td><td>2.18</td><td>Thoothukudi</td><td></td></tr>
-          <tr><td>YES Bank</td><td>309,675</td><td>1.20</td><td>2.60</td><td>0.90</td><td>Mumbai</td><td></td></tr>
-          <tr><td>AU Small Finance Bank</td><td>150,291</td><td>1.99</td><td>5.8</td><td>1.7</td><td>Jaipur</td><td></td></tr>
-          <tr><td>Capital Small Finance Bank</td><td>9,755</td><td>2.36</td><td>4.24</td><td>1.39</td><td>Jalandhar</td><td></td></tr>
-          <tr><td>Equitas Small Finance Bank</td><td>50,669</td><td>2.29</td><td>6.69</td><td>1.3</td><td>Chennai</td><td></td></tr>
-          <tr><td>ESAF Small Finance Bank</td><td>23,934</td><td>2.84</td><td>8.2</td><td>1.5</td><td>Thrissur</td><td></td></tr>
-          <tr><td>Jana Small Finance Bank</td><td>38,752</td><td>2.17</td><td>7.54</td><td>1.4</td><td>Bengaluru</td><td></td></tr>
+          <tr><td>Nainital Bank</td><td>0.06</td><td>4.97</td><td>—</td><td>—</td><td>Nainital</td><td></td></tr>
+          <tr><td>RBL Bank</td><td>1.43</td><td>1.02</td><td>4.61</td><td>0.92</td><td>Mumbai</td><td></td></tr>
+          <tr><td>South Indian Bank</td><td>1.10</td><td>1.24</td><td>3.33</td><td>1.08</td><td>Thrissur</td><td></td></tr>
+          <tr><td>Tamilnad Mercantile Bank</td><td>0.61</td><td>0.61</td><td>4.19</td><td>2.18</td><td>Thoothukudi</td><td></td></tr>
+          <tr><td>YES Bank</td><td>3.10</td><td>1.20</td><td>2.60</td><td>0.90</td><td>Mumbai</td><td></td></tr>
+          <tr><td>AU Small Finance Bank</td><td>1.50</td><td>1.99</td><td>5.8</td><td>1.7</td><td>Jaipur</td><td></td></tr>
+          <tr><td>Capital Small Finance Bank</td><td>0.10</td><td>2.36</td><td>4.24</td><td>1.39</td><td>Jalandhar</td><td></td></tr>
+          <tr><td>Equitas Small Finance Bank</td><td>0.51</td><td>2.29</td><td>6.69</td><td>1.3</td><td>Chennai</td><td></td></tr>
+          <tr><td>ESAF Small Finance Bank</td><td>0.24</td><td>2.84</td><td>8.2</td><td>1.5</td><td>Thrissur</td><td></td></tr>
+          <tr><td>Jana Small Finance Bank</td><td>0.39</td><td>2.17</td><td>7.54</td><td>1.4</td><td>Bengaluru</td><td></td></tr>
           <tr><td>Shivalik Small Finance Bank</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Noida</td><td></td></tr>
           <tr><td>slice Small Finance Bank</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Guwahati</td><td></td></tr>
-          <tr><td>Suryoday Small Finance Bank</td><td>14,972</td><td>2.9</td><td>7.2</td><td>1.5</td><td>Navi Mumbai</td><td></td></tr>
-          <tr><td>Ujjivan Small Finance Bank</td><td>44,753</td><td>2.10</td><td>8.4</td><td>2.4</td><td>Bengaluru</td><td></td></tr>
-          <tr><td>Unity Small Finance Bank</td><td>13,240</td><td>—</td><td>8.45</td><td>—</td><td>Mumbai</td><td></td></tr>
-          <tr><td>Utkarsh Small Finance Bank</td><td>20,062</td><td>5.96</td><td>6.3</td><td>-0.24</td><td>Varanasi</td><td></td></tr>
+          <tr><td>Suryoday Small Finance Bank</td><td>0.15</td><td>2.9</td><td>7.2</td><td>1.5</td><td>Navi Mumbai</td><td></td></tr>
+          <tr><td>Ujjivan Small Finance Bank</td><td>0.45</td><td>2.10</td><td>8.4</td><td>2.4</td><td>Bengaluru</td><td></td></tr>
+          <tr><td>Unity Small Finance Bank</td><td>0.13</td><td>—</td><td>8.45</td><td>—</td><td>Mumbai</td><td></td></tr>
+          <tr><td>Utkarsh Small Finance Bank</td><td>0.20</td><td>5.96</td><td>6.3</td><td>-0.24</td><td>Varanasi</td><td></td></tr>
           <tr><td>Airtel Payments Bank</td><td>—</td><td>—</td><td>—</td><td>—</td><td>New Delhi</td><td></td></tr>
           <tr><td>Fino Payments Bank</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Navi Mumbai</td><td></td></tr>
           <tr><td>India Post Payments Bank</td><td>—</td><td>—</td><td>—</td><td>—</td><td>New Delhi</td><td></td></tr>
