@@ -97,6 +97,16 @@
   .content table { border-collapse:collapse; width:100%; }
   .content td.empty { color:#737373; font-style:italic; }
   .asof { font-family:'Inter', sans-serif; font-size:14px; color:#737373; margin-top:0.75rem; }
+  /* Industry tables: never squeeze, never split words; Name column pinned; headers sortable */
+  .content table { width:max-content; min-width:100%; }
+  .content th, .content td { white-space:nowrap; }
+  .content th { cursor:pointer; }
+  .content th[aria-sort="ascending"]::after { content:" \25B2"; }
+  .content th[aria-sort="descending"]::after { content:" \25BC"; }
+  .content th:first-child, .content td:first-child { position:sticky; left:0; z-index:1; box-shadow:1px 0 0 var(--nc-bg-3); }
+  .content thead th:first-child { z-index:2; }
+  .content tbody tr:nth-child(odd) td:first-child { background:var(--nc-bg-1); }
+  .content tbody tr:nth-child(even) td:first-child { background:var(--nc-bg-2); }
 </style>
 </head>
 <body>
@@ -289,6 +299,43 @@ document.querySelectorAll('.tab-btn').forEach(function (btn) {
     });
     document.querySelectorAll('.tab-panel').forEach(function (p) {
       p.hidden = p.id !== btn.getAttribute('aria-controls');
+    });
+  });
+});
+</script>
+
+
+<script>
+document.querySelectorAll('.content table').forEach(function (table) {
+  var ths = table.querySelectorAll('thead th');
+  var tbody = table.querySelector('tbody');
+  function cellText(row, i) {
+    var c = row.children[i];
+    return c ? c.textContent.trim() : '';
+  }
+  function numVal(v) { return parseFloat(v.replace(/[^0-9.\-]/g, '')); }
+  ths.forEach(function (th, i) {
+    th.addEventListener('click', function () {
+      var dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+      ths.forEach(function (t) { t.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir);
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+      var data = rows.filter(function (r) { return r.children.length === ths.length; });
+      var notes = rows.filter(function (r) { return r.children.length !== ths.length; });
+      var numeric = data.every(function (r) {
+        var v = cellText(r, i);
+        return v === '' || v === '\u2014' || !isNaN(numVal(v));
+      });
+      data.sort(function (a, b) {
+        var va = cellText(a, i), vb = cellText(b, i);
+        var da = va === '' || va === '\u2014', db = vb === '' || vb === '\u2014';
+        if (da && db) return 0;
+        if (da) return 1;
+        if (db) return -1;
+        var cmp = numeric ? (numVal(va) - numVal(vb)) : va.localeCompare(vb);
+        return dir === 'ascending' ? cmp : -cmp;
+      });
+      data.concat(notes).forEach(function (r) { tbody.appendChild(r); });
     });
   });
 });
