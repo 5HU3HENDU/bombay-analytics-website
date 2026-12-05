@@ -52,9 +52,6 @@
   .mainnav a.active { border-bottom:2px solid var(--ink); padding-bottom:2px; }
   .mainnav a.muted { color:#737373; }
   .mainnav a.muted:hover { color:var(--ink); }
-  .kb-panel { border:1px solid var(--line); background:var(--panel); padding:0.75rem 1.25rem; margin-top:0.75rem; }
-  .kb-panel[hidden] { display:none; }
-  .kb-panel a { display:block; font-family:'Inter', sans-serif; font-size:14px; font-weight:600; padding:0.25rem 0; text-decoration:none; }
   .join-below { text-align:center; margin-top:1.25rem; }
   .content { padding-top:2.25rem; }
   section { margin-top:3rem; }
@@ -145,15 +142,14 @@
   <nav class="mainnav rule-double">
     <div class="mainnav-row">
       <a href="./" class="muted">Home</a>
-      <a href="#" class="active" id="kbToggle" aria-expanded="false" aria-controls="kbPanel">Knowledge Base ▾</a>
+      <a href="#" class="active">Knowledge Base</a>
+      <a href="#" class="muted">Industry</a>
+      <a href="#" class="muted">Regulatory</a>
     </div>
   </nav>
   <div class="rule-single"></div>
-  <div class="kb-panel" id="kbPanel" hidden>
-    <a href="approval-rate-analysis.html">Approval Rate Analysis</a>
-  </div>
   <div class="join-below">
-    <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink">Join</a>
+    <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener" class="btn-ink">Join the community</a>
   </div>
 
   <main class="content">
@@ -281,6 +277,8 @@
       <nav class="foot-nav">
         <a href="./">Home</a>
         <a href="#">Knowledge Base</a>
+        <a href="#">Industry</a>
+        <a href="#">Regulatory</a>
         <a href="https://chat.whatsapp.com/L8t2NUmdIveDrhwUnQ9xU5" target="_blank" rel="noopener">Join</a>
       </nav>
     </div>
@@ -446,16 +444,6 @@ document.querySelector('#rejectTable tbody').innerHTML = rejectReasons.map(r => 
 
 renderDaily();
 setSegment('age');
-</script>
-
-<script>
-document.getElementById('kbToggle').addEventListener('click', function (e) {
-  e.preventDefault();
-  var panel = document.getElementById('kbPanel');
-  var open = panel.hidden;
-  panel.hidden = !open;
-  this.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
 </script>
 </body>
 </html>
