@@ -99,22 +99,22 @@
   .tab-panel[hidden] { display:none; }
   .tab-count { opacity:.55; }
   .tab-total { font-family:'Inter', sans-serif; font-size:12px; color:#737373; margin-top:0.5rem; }
-  .pin-control { font-family:'Inter', sans-serif; font-size:12px; color:#737373; margin-top:1rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
-  .pin-control label { display:inline-flex; align-items:center; gap:0.25rem; cursor:pointer; color:var(--ink); }
   .table-wrap { overflow-x:auto; margin-top:1rem; }
   .content table { border-collapse:collapse; width:100%; }
   .content td.empty { color:#737373; font-style:italic; }
   .asof { font-family:'Inter', sans-serif; font-size:14px; color:#737373; margin-top:0.75rem; }
-  /* Industry tables: never squeeze, never split words; Name column pinned only when the table has .pin-first (radio option, per category); headers sortable */
+  /* Industry tables: never squeeze, never split words; Name column pinned on bigger screens only (>=768px), never on mobile; headers sortable */
   .content table { width:max-content; min-width:100%; }
   .content th, .content td { white-space:nowrap; }
   .content th { cursor:pointer; }
   .content th[aria-sort="ascending"]::after { content:" \25B2"; }
   .content th[aria-sort="descending"]::after { content:" \25BC"; }
-  .content table.pin-first th:first-child, .content table.pin-first td:first-child { position:sticky; left:0; z-index:1; box-shadow:1px 0 0 var(--nc-bg-3); }
-  .content table.pin-first thead th:first-child { z-index:2; }
-  .content table.pin-first tbody tr:nth-child(odd) td:first-child { background:var(--nc-bg-1); }
-  .content table.pin-first tbody tr:nth-child(even) td:first-child { background:var(--nc-bg-2); }
+  @media(min-width:768px){
+    .content th:first-child, .content td:first-child { position:sticky; left:0; z-index:1; box-shadow:1px 0 0 var(--nc-bg-3); }
+    .content thead th:first-child { z-index:2; }
+    .content tbody tr:nth-child(odd) td:first-child { background:var(--nc-bg-1); }
+    .content tbody tr:nth-child(even) td:first-child { background:var(--nc-bg-2); }
+  }
 @media(max-width:767px){
     .content th, .content td { font-size:13px; padding:0.375rem 0.5rem; }
   }
@@ -148,12 +148,6 @@
     <section>
       <h2 class="headline">Industry</h2>
       <p class="asof">Figures as of Q2 FY27 (quarter ended 30 Sep 2026). Book size in ₹ lakh crore. A dash means the figure is not published.</p>
-      <div class="pin-control">
-        <span>Pin first column</span>
-        <label><input type="radio" name="pin-col" id="pin-off" checked> Off</label>
-        <label><input type="radio" name="pin-col" id="pin-on"> On</label>
-        <span>saved per category</span>
-      </div>
       <div class="tabs" role="tablist" aria-label="Industry categories">
         <button type="button" class="tab-btn" role="tab" id="tab-indian" aria-selected="true" aria-controls="panel-indian">Indian Banks</button>
         <button type="button" class="tab-btn" role="tab" id="tab-foreign" aria-selected="false" aria-controls="panel-foreign" tabindex="-1">Foreign Banks</button>
@@ -1311,24 +1305,7 @@
 (function () {
   var btns = document.querySelectorAll('.tab-btn');
   var panels = document.querySelectorAll('.tab-panel');
-  var pinOff = document.getElementById('pin-off');
-  var pinOn = document.getElementById('pin-on');
   function panelFor(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
-  function pinKey(btn) { return 'ba-pin-' + btn.getAttribute('aria-controls'); }
-  function pinSaved(btn) {
-    try { return localStorage.getItem(pinKey(btn)) === '1'; } catch (e) { return false; }
-  }
-  function applyPin(btn) {
-    var table = panelFor(btn).querySelector('table');
-    var on = pinSaved(btn);
-    if (table) { table.classList.toggle('pin-first', on); }
-    if (pinOff) { pinOff.checked = !on; }
-    if (pinOn) { pinOn.checked = on; }
-  }
-  function currentBtn() {
-    var sel = document.querySelector('.tab-btn[aria-selected="true"]');
-    return sel || btns[0];
-  }
   function activate(btn, pushHash) {
     btns.forEach(function (b) {
       var on = b === btn;
@@ -1337,7 +1314,6 @@
     });
     panels.forEach(function (p) { p.hidden = p.id !== btn.getAttribute('aria-controls'); });
     if (pushHash) { history.replaceState(null, '', '#' + btn.getAttribute('aria-controls').replace('panel-', '')); }
-    applyPin(btn);
   }
   btns.forEach(function (btn) {
     btn.addEventListener('click', function () { activate(btn, true); });
@@ -1354,16 +1330,6 @@
   });
   var totalEl = document.getElementById('tab-total');
   if (totalEl) { totalEl.textContent = total.toLocaleString('en-IN') + ' organisations across ' + btns.length + ' categories'; }
-  [pinOff, pinOn].forEach(function (r) {
-    if (!r) { return; }
-    r.addEventListener('change', function () {
-      var btn = currentBtn();
-      var on = pinOn.checked;
-      try { localStorage.setItem(pinKey(btn), on ? '1' : '0'); } catch (e) {}
-      var table = panelFor(btn).querySelector('table');
-      if (table) { table.classList.toggle('pin-first', on); }
-    });
-  });
   var hash = (location.hash || '').replace('#', '');
   var target = null;
   if (hash) {
