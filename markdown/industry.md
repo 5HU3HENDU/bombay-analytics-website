@@ -1040,11 +1040,13 @@
 | Jocata | Software/KYC |  |
 | Lentra | Software/KYC |  |
 | M2P Fintech (Finflux / Core Lending Suite) | Software/KYC |  |
+| Monsoon CreditTech Private Limited | Software/KYC |  |
 | Nelito Systems | Software/KYC |  |
 | Newgen Software | Software/KYC |  |
 | Nucleus Software (FinnOne Neo) | Software/KYC |  |
 | Pennant Technologies (pennApps Lending Factory) | Software/KYC |  |
 | Perfios (including Karza Technologies) | Software/KYC |  |
+| Roopya (Geoalgo Technologies Private Limited) | Software/KYC |  |
 | Signzy | Software/KYC |  |
 | Surepass | Software/KYC |  |
 | Synoriq | Software/KYC |  |
