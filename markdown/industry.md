@@ -980,77 +980,77 @@
 | Zype | — | — | — | — | Mumbai |  |
 ## Service Providers
 
-| Name | Type | Contact Person |
-| --- | --- | --- |
-| CRIF High Mark Credit Information Services Private Limited | Credit Bureau |  |
-| Equifax Credit Information Services Private Limited | Credit Bureau |  |
-| Experian Credit Information Company of India Private Limited | Credit Bureau |  |
-| TransUnion CIBIL Limited | Credit Bureau |  |
-| ACER Credit Rating Private Limited | Rating Agency |  |
-| Acuité Ratings & Research Limited | Rating Agency |  |
-| Brickwork Ratings India Private Limited | Rating Agency |  |
-| CARE Ratings Limited (CareEdge Ratings) | Rating Agency |  |
-| CredStone Ratings Private Limited | Rating Agency |  |
-| CRISIL Ratings Limited | Rating Agency |  |
-| ICRA Limited | Rating Agency |  |
-| India Ratings and Research Private Limited | Rating Agency |  |
-| Infomerics Valuation and Rating Private Limited | Rating Agency |  |
-| Aditya Birla ARC Limited | Asset Reconstruction Company |  |
-| Alchemist Asset Reconstruction Company Limited | Asset Reconstruction Company |  |
-| Ambit Flowers Asset Reconstruction Private Limited | Asset Reconstruction Company |  |
-| ANA ARC Private Limited | Asset Reconstruction Company |  |
-| ASREC (India) Limited | Asset Reconstruction Company |  |
-| Asset Reconstruction Company (India) Limited (ARCIL) | Asset Reconstruction Company |  |
-| Assets Care & Reconstruction Enterprise Limited (ACRE) | Asset Reconstruction Company |  |
-| CFM Asset Reconstruction Private Limited | Asset Reconstruction Company |  |
-| Edelweiss Asset Reconstruction Company Limited | Asset Reconstruction Company |  |
-| Encore Assets Reconstruction Company Private Limited | Asset Reconstruction Company |  |
-| India SME Asset Reconstruction Company Limited (ISARC) | Asset Reconstruction Company |  |
-| Indiabulls Asset Reconstruction Private Limited | Asset Reconstruction Company |  |
-| International Asset Reconstruction Company Private Limited | Asset Reconstruction Company |  |
-| Invent Assets Securitisation & Reconstruction Private Limited | Asset Reconstruction Company |  |
-| JM Financial Asset Reconstruction Company Limited | Asset Reconstruction Company |  |
-| MAXIMUS ARC Limited | Asset Reconstruction Company |  |
-| National Asset Reconstruction Company Limited (NARCL) | Asset Reconstruction Company |  |
-| Omkara Assets Reconstruction Private Limited | Asset Reconstruction Company |  |
-| Pegasus Assets Reconstruction Private Limited | Asset Reconstruction Company |  |
-| Phoenix ARC Private Limited | Asset Reconstruction Company |  |
-| Pridhvi Asset Reconstruction and Securitisation Company Limited | Asset Reconstruction Company |  |
-| Prudent ARC Limited | Asset Reconstruction Company |  |
-| Rare Asset Reconstruction Limited | Asset Reconstruction Company |  |
-| Reliance Asset Reconstruction Company Limited | Asset Reconstruction Company |  |
-| Shriram Asset Reconstruction Private Limited | Asset Reconstruction Company |  |
-| Suraksha Asset Reconstruction Private Limited | Asset Reconstruction Company |  |
-| UV Asset Reconstruction Company Limited | Asset Reconstruction Company |  |
-| Credgenics (Analog Legalhub Technologies Pvt. Ltd.) | Collections |  |
-| DebtCare Enterprises | Collections |  |
-| Om Sai Credit Collection Services Pvt. Ltd. | Collections |  |
-| Spocto (Spocto Solutions Pvt. Ltd., a Yubi company) | Collections |  |
-| AuthBridge | Software/KYC |  |
-| Biz2X | Software/KYC |  |
-| CloudBankIN (Habile Technologies) | Software/KYC |  |
-| Decentro | Software/KYC |  |
-| Digio | Software/KYC |  |
-| Digitap | Software/KYC |  |
-| FinBox | Software/KYC |  |
-| Finezza | Software/KYC |  |
-| HyperVerge | Software/KYC |  |
-| IDfy | Software/KYC |  |
-| Infosys Finacle | Software/KYC |  |
-| Jocata | Software/KYC |  |
-| Lentra | Software/KYC |  |
-| M2P Fintech (Finflux / Core Lending Suite) | Software/KYC |  |
-| Monsoon CreditTech Private Limited | Software/KYC |  |
-| Nelito Systems | Software/KYC |  |
-| Newgen Software | Software/KYC |  |
-| Nucleus Software (FinnOne Neo) | Software/KYC |  |
-| Pennant Technologies (pennApps Lending Factory) | Software/KYC |  |
-| Perfios (including Karza Technologies) | Software/KYC |  |
-| Roopya (Geoalgo Technologies Private Limited) | Software/KYC |  |
-| Signzy | Software/KYC |  |
-| Surepass | Software/KYC |  |
-| Synoriq | Software/KYC |  |
-| TCS BaNCS | Software/KYC |  |
+| Name | Type | Service | Contact Person |
+| --- | --- | --- | --- |
+| CRIF High Mark Credit Information Services Private Limited | Credit Bureau | Credit reports and scores, incl. microfinance |  |
+| Equifax Credit Information Services Private Limited | Credit Bureau | Consumer & business credit reports and scores |  |
+| Experian Credit Information Company of India Private Limited | Credit Bureau | Credit reports, scores and fraud prevention |  |
+| TransUnion CIBIL Limited | Credit Bureau | Consumer & commercial credit reports and scores |  |
+| ACER Credit Rating Private Limited | Rating Agency | Ratings for securities, structured finance, mutual funds |  |
+| Acuité Ratings & Research Limited | Rating Agency | Bank loan, bond and SME credit ratings |  |
+| Brickwork Ratings India Private Limited | Rating Agency | Bank loan, bond and commercial paper ratings |  |
+| CARE Ratings Limited (CareEdge Ratings) | Rating Agency | Bank facility and debt instrument credit ratings |  |
+| CredStone Ratings Private Limited | Rating Agency | Credit ratings for issuers and debt instruments |  |
+| CRISIL Ratings Limited | Rating Agency | Corporate, financial-sector and structured-finance ratings |  |
+| ICRA Limited | Rating Agency | Corporate, financial, infrastructure and structured-finance ratings |  |
+| India Ratings and Research Private Limited | Rating Agency | Ratings for corporates, financial institutions, project finance |  |
+| Infomerics Valuation and Rating Private Limited | Rating Agency | Bank loan, NCD and commercial paper ratings |  |
+| Aditya Birla ARC Limited | Asset Reconstruction Company | Buys and turns around mid-corporate stressed assets |  |
+| Alchemist Asset Reconstruction Company Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
+| Ambit Flowers Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys and resolves large corporate stressed loans |  |
+| ANA ARC Private Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
+| ASREC (India) Limited | Asset Reconstruction Company | Resolves small SME and retail stressed accounts |  |
+| Asset Reconstruction Company (India) Limited (ARCIL) | Asset Reconstruction Company | Buys corporate, retail and SME stressed loans |  |
+| Assets Care & Reconstruction Enterprise Limited (ACRE) | Asset Reconstruction Company | Resolves large corporate stressed accounts for lenders |  |
+| CFM Asset Reconstruction Private Limited | Asset Reconstruction Company | Resolves SME, MSME, mid-corporate, retail stressed assets |  |
+| Edelweiss Asset Reconstruction Company Limited | Asset Reconstruction Company | Buys and resolves corporate and retail stressed loans |  |
+| Encore Assets Reconstruction Company Private Limited | Asset Reconstruction Company | Buys and resolves SME and retail stressed loans |  |
+| India SME Asset Reconstruction Company Limited (ISARC) | Asset Reconstruction Company | Resolves stressed MSME loans for lenders |  |
+| Indiabulls Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
+| International Asset Reconstruction Company Private Limited | Asset Reconstruction Company | Resolves retail and SME stressed assets |  |
+| Invent Assets Securitisation & Reconstruction Private Limited | Asset Reconstruction Company | Buys small-ticket retail, microfinance, SME stressed loans |  |
+| JM Financial Asset Reconstruction Company Limited | Asset Reconstruction Company | Resolves large single-borrower corporate stressed assets |  |
+| MAXIMUS ARC Limited | Asset Reconstruction Company | Revives sick units via stressed-asset resolution |  |
+| National Asset Reconstruction Company Limited (NARCL) | Asset Reconstruction Company | Bad bank resolving large PSB stressed accounts |  |
+| Omkara Assets Reconstruction Private Limited | Asset Reconstruction Company | Resolves MSME and retail stressed loans |  |
+| Pegasus Assets Reconstruction Private Limited | Asset Reconstruction Company | Buys and revives mid-sized industrial stressed assets |  |
+| Phoenix ARC Private Limited | Asset Reconstruction Company | Resolves corporate and SME stressed assets |  |
+| Pridhvi Asset Reconstruction and Securitisation Company Limited | Asset Reconstruction Company | Revives viable impaired assets via innovative resolution |  |
+| Prudent ARC Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
+| Rare Asset Reconstruction Limited | Asset Reconstruction Company | Revives viable MSME and industrial stressed assets |  |
+| Reliance Asset Reconstruction Company Limited | Asset Reconstruction Company | Resolves retail and SME stressed loans |  |
+| Shriram Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys small-ticket retail stressed loans |  |
+| Suraksha Asset Reconstruction Private Limited | Asset Reconstruction Company | Revives stressed real-estate projects and loans |  |
+| UV Asset Reconstruction Company Limited | Asset Reconstruction Company | Resolves infrastructure and telecom stressed assets |  |
+| Credgenics (Analog Legalhub Technologies Pvt. Ltd.) | Collections | AI debt collections & recovery platform |  |
+| DebtCare Enterprises | Collections | Debt collection & recovery agency |  |
+| Om Sai Credit Collection Services Pvt. Ltd. | Collections | Debt collection & recovery agency |  |
+| Spocto (Spocto Solutions Pvt. Ltd., a Yubi company) | Collections | AI debt collections platform for lenders |  |
+| AuthBridge | Software/KYC | Digital KYC & identity verification platform |  |
+| Biz2X | Software/KYC | End-to-end digital SME lending platform |  |
+| CloudBankIN (Habile Technologies) | Software/KYC | Cloud loan origination & management platform |  |
+| Decentro | Software/KYC | KYC & banking APIs for onboarding |  |
+| Digio | Software/KYC | eSign, KYC & eMandate onboarding platform |  |
+| Digitap | Software/KYC | Alternative-data credit underwriting & scoring |  |
+| FinBox | Software/KYC | API-first credit decisioning & lending infrastructure |  |
+| Finezza | Software/KYC | AI-driven end-to-end digital lending platform |  |
+| HyperVerge | Software/KYC | AI identity verification & Video KYC |  |
+| IDfy | Software/KYC | Identity verification, KYC & fraud prevention |  |
+| Infosys Finacle | Software/KYC | Core banking & lending suite |  |
+| Jocata | Software/KYC | AI credit intelligence & compliance platform |  |
+| Lentra | Software/KYC | AI-powered loan origination & management platform |  |
+| M2P Fintech (Finflux / Core Lending Suite) | Software/KYC | Core Lending Suite: origination to collections |  |
+| Monsoon CreditTech Private Limited | Software/KYC | ML credit scorecards for lenders |  |
+| Nelito Systems | Software/KYC | Core banking & lending management software |  |
+| Newgen Software | Software/KYC | Low-code loan origination & lending automation |  |
+| Nucleus Software (FinnOne Neo) | Software/KYC | End-to-end digital lending suite |  |
+| Pennant Technologies (pennApps Lending Factory) | Software/KYC | Composable end-to-end digital lending platform |  |
+| Perfios (including Karza Technologies) | Software/KYC | Financial-data analytics & credit decisioning |  |
+| Roopya (Geoalgo Technologies Private Limited) | Software/KYC | No-code loan origination & servicing platform |  |
+| Signzy | Software/KYC | Digital onboarding & Video KYC platform |  |
+| Surepass | Software/KYC | KYC & verification APIs for lenders |  |
+| Synoriq | Software/KYC | Loan origination, management & collections platform |  |
+| TCS BaNCS | Software/KYC | Core banking suite for banks |  |
 ## Regional Rural Banks
 
 | Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
