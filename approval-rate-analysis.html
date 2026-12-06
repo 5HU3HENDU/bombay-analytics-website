@@ -47,6 +47,10 @@
   .mainnav-row { display:flex; align-items:center; gap:2.5rem; padding-top:0.75rem; padding-bottom:0.25rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; width:max-content; max-width:100%; margin:0 auto; }
   .mainnav-row::-webkit-scrollbar { display:none; }
   .mainnav-row a { flex-shrink:0; }
+  @media(max-width:767px){
+    .mainnav-row { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem 1.5rem; width:100%; overflow:visible; text-align:center; }
+    .mainnav-row a { flex-shrink:1; }
+  }
   .mainnav a { font-family:'Inter', sans-serif; letter-spacing:.26em; text-transform:uppercase; font-size:11px; font-weight:600; text-decoration:none; color:var(--ink); }
   @media(min-width:768px){ .mainnav a { font-size:12px; } }
   .mainnav a.active { border-bottom:2px solid var(--ink); padding-bottom:2px; }
