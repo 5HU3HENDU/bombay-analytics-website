@@ -994,10 +994,9 @@
 | CRISIL Ratings Limited | Rating Agency | Corporate, financial-sector and structured-finance ratings |  |
 | ICRA Limited | Rating Agency | Corporate, financial, infrastructure and structured-finance ratings |  |
 | India Ratings and Research Private Limited | Rating Agency | Ratings for corporates, financial institutions, project finance |  |
-| Infomerics Valuation and Rating Private Limited | Rating Agency | Bank loan, NCD and commercial paper ratings |  |
+| Infomerics Valuation and Rating Limited | Rating Agency | Bank loan, NCD and commercial paper ratings |  |
 | Aditya Birla ARC Limited | Asset Reconstruction Company | Buys and turns around mid-corporate stressed assets |  |
 | Alchemist Asset Reconstruction Company Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
-| Ambit Flowers Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys and resolves large corporate stressed loans |  |
 | ANA ARC Private Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
 | ASREC (India) Limited | Asset Reconstruction Company | Resolves small SME and retail stressed accounts |  |
 | Asset Reconstruction Company (India) Limited (ARCIL) | Asset Reconstruction Company | Buys corporate, retail and SME stressed loans |  |
@@ -1009,48 +1008,49 @@
 | Indiabulls Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
 | International Asset Reconstruction Company Private Limited | Asset Reconstruction Company | Resolves retail and SME stressed assets |  |
 | Invent Assets Securitisation & Reconstruction Private Limited | Asset Reconstruction Company | Buys small-ticket retail, microfinance, SME stressed loans |  |
+| J.C. Flowers Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys and resolves large corporate stressed loans |  |
 | JM Financial Asset Reconstruction Company Limited | Asset Reconstruction Company | Resolves large single-borrower corporate stressed assets |  |
 | MAXIMUS ARC Limited | Asset Reconstruction Company | Revives sick units via stressed-asset resolution |  |
 | National Asset Reconstruction Company Limited (NARCL) | Asset Reconstruction Company | Bad bank resolving large PSB stressed accounts |  |
 | Omkara Assets Reconstruction Private Limited | Asset Reconstruction Company | Resolves MSME and retail stressed loans |  |
 | Pegasus Assets Reconstruction Private Limited | Asset Reconstruction Company | Buys and revives mid-sized industrial stressed assets |  |
 | Phoenix ARC Private Limited | Asset Reconstruction Company | Resolves corporate and SME stressed assets |  |
-| Pridhvi Asset Reconstruction and Securitisation Company Limited | Asset Reconstruction Company | Revives viable impaired assets via innovative resolution |  |
+| Prasaditya ARC Limited | Asset Reconstruction Company | Revives viable impaired assets via innovative resolution |  |
 | Prudent ARC Limited | Asset Reconstruction Company | Buys and resolves lenders' stressed loan assets |  |
 | Rare Asset Reconstruction Limited | Asset Reconstruction Company | Revives viable MSME and industrial stressed assets |  |
 | Reliance Asset Reconstruction Company Limited | Asset Reconstruction Company | Resolves retail and SME stressed loans |  |
 | Shriram Asset Reconstruction Private Limited | Asset Reconstruction Company | Buys small-ticket retail stressed loans |  |
 | Suraksha Asset Reconstruction Private Limited | Asset Reconstruction Company | Revives stressed real-estate projects and loans |  |
 | UV Asset Reconstruction Company Limited | Asset Reconstruction Company | Resolves infrastructure and telecom stressed assets |  |
-| Credgenics (Analog Legalhub Technologies Pvt. Ltd.) | Collections | AI debt collections & recovery platform |  |
+| Credgenics (Analog Legalhub Technologies Pvt. Ltd.) | Collection Software | AI debt collections & recovery platform |  |
+| Spocto (Spocto Solutions Pvt. Ltd., a Yubi company) | Collection Software | AI debt collections platform for lenders |  |
 | DebtCare Enterprises | Collections | Debt collection & recovery agency |  |
 | Om Sai Credit Collection Services Pvt. Ltd. | Collections | Debt collection & recovery agency |  |
-| Spocto (Spocto Solutions Pvt. Ltd., a Yubi company) | Collections | AI debt collections platform for lenders |  |
-| AuthBridge | Software/KYC | Digital KYC & identity verification platform |  |
-| Biz2X | Software/KYC | End-to-end digital SME lending platform |  |
-| CloudBankIN (Habile Technologies) | Software/KYC | Cloud loan origination & management platform |  |
-| Decentro | Software/KYC | KYC & banking APIs for onboarding |  |
-| Digio | Software/KYC | eSign, KYC & eMandate onboarding platform |  |
-| Digitap | Software/KYC | Alternative-data credit underwriting & scoring |  |
-| FinBox | Software/KYC | API-first credit decisioning & lending infrastructure |  |
-| Finezza | Software/KYC | AI-driven end-to-end digital lending platform |  |
-| HyperVerge | Software/KYC | AI identity verification & Video KYC |  |
-| IDfy | Software/KYC | Identity verification, KYC & fraud prevention |  |
-| Infosys Finacle | Software/KYC | Core banking & lending suite |  |
-| Jocata | Software/KYC | AI credit intelligence & compliance platform |  |
-| Lentra | Software/KYC | AI-powered loan origination & management platform |  |
-| M2P Fintech (Finflux / Core Lending Suite) | Software/KYC | Core Lending Suite: origination to collections |  |
-| Monsoon CreditTech Private Limited | Software/KYC | ML credit scorecards for lenders |  |
-| Nelito Systems | Software/KYC | Core banking & lending management software |  |
-| Newgen Software | Software/KYC | Low-code loan origination & lending automation |  |
-| Nucleus Software (FinnOne Neo) | Software/KYC | End-to-end digital lending suite |  |
-| Pennant Technologies (pennApps Lending Factory) | Software/KYC | Composable end-to-end digital lending platform |  |
-| Perfios (including Karza Technologies) | Software/KYC | Financial-data analytics & credit decisioning |  |
-| Roopya (Geoalgo Technologies Private Limited) | Software/KYC | No-code loan origination & servicing platform |  |
-| Signzy | Software/KYC | Digital onboarding & Video KYC platform |  |
-| Surepass | Software/KYC | KYC & verification APIs for lenders |  |
-| Synoriq | Software/KYC | Loan origination, management & collections platform |  |
-| TCS BaNCS | Software/KYC | Core banking suite for banks |  |
+| Infosys Finacle | Core Banking | Core banking & lending suite |  |
+| Nelito Systems | Core Banking | Core banking & lending management software |  |
+| TCS BaNCS | Core Banking | Core banking suite for banks |  |
+| Biz2X | Lending Platform | End-to-end digital SME lending platform |  |
+| CloudBankIN (Habile Technologies) | Lending Platform | Cloud loan origination & management platform |  |
+| FinBox | Lending Platform | API-first credit decisioning & lending infrastructure |  |
+| Finezza | Lending Platform | AI-driven end-to-end digital lending platform |  |
+| Lentra | Lending Platform | AI-powered loan origination & management platform |  |
+| M2P Fintech (Finflux / Core Lending Suite) | Lending Platform | Core Lending Suite: origination to collections |  |
+| Newgen Software | Lending Platform | Low-code loan origination & lending automation |  |
+| Nucleus Software (FinnOne Neo) | Lending Platform | End-to-end digital lending suite |  |
+| Pennant Technologies (pennApps Lending Factory) | Lending Platform | Composable end-to-end digital lending platform |  |
+| Roopya (Geoalgo Technologies Private Limited) | Lending Platform | No-code loan origination & servicing platform |  |
+| Synoriq | Lending Platform | Loan origination, management & collections platform |  |
+| Digitap | Credit Decisioning & Analytics | Alternative-data credit underwriting & scoring |  |
+| Jocata | Credit Decisioning & Analytics | AI credit intelligence & compliance platform |  |
+| Monsoon CreditTech Private Limited | Credit Decisioning & Analytics | ML credit scorecards for lenders |  |
+| Perfios (including Karza Technologies) | Credit Decisioning & Analytics | Financial-data analytics & credit decisioning |  |
+| AuthBridge | KYC & Identity Verification | Digital KYC & identity verification platform |  |
+| Decentro | KYC & Identity Verification | KYC & banking APIs for onboarding |  |
+| Digio | KYC & Identity Verification | eSign, KYC & eMandate onboarding platform |  |
+| HyperVerge | KYC & Identity Verification | AI identity verification & Video KYC |  |
+| IDfy | KYC & Identity Verification | Identity verification, KYC & fraud prevention |  |
+| Signzy | KYC & Identity Verification | Digital onboarding & Video KYC platform |  |
+| Surepass | KYC & Identity Verification | KYC & verification APIs for lenders |  |
 ## Regional Rural Banks
 
 | Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
