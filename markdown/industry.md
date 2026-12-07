@@ -1053,33 +1053,33 @@
 | Surepass | KYC & Identity Verification | KYC & verification APIs for lenders |  |
 ## Regional Rural Banks
 
-| Name | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
-| --- | --- | --- | --- | --- | --- | --- |
-| Andhra Pradesh Grameena Bank | — | — | — | — | Guntur |  |
-| Arunachal Pradesh Rural Bank | — | — | — | — | Itanagar |  |
-| Assam Gramin Bank | — | — | — | — | Guwahati |  |
-| Bihar Gramin Bank | — | — | — | — | Patna |  |
-| Chhattisgarh Gramin Bank | — | — | — | — | Raipur |  |
-| Gujarat Gramin Bank | — | — | — | — | Vadodara |  |
-| Haryana Gramin Bank | — | — | — | — | Rohtak |  |
-| Himachal Pradesh Gramin Bank | — | — | — | — | Mandi |  |
-| Jammu and Kashmir Grameen Bank | — | — | — | — | Jammu |  |
-| Jharkhand Gramin Bank | — | — | — | — | Ranchi |  |
-| Karnataka Grameena Bank | — | — | — | — | Ballari |  |
-| Kerala Grameena Bank | — | — | — | — | Malappuram |  |
-| Madhya Pradesh Gramin Bank | — | — | — | — | Indore |  |
-| Maharashtra Gramin Bank | — | — | — | — | Chhatrapati Sambhajinagar |  |
-| Manipur Rural Bank | — | — | — | — | Imphal |  |
-| Meghalaya Rural Bank | — | — | — | — | Shillong |  |
-| Mizoram Rural Bank | — | — | — | — | Aizawl |  |
-| Nagaland Rural Bank | — | — | — | — | Kohima |  |
-| Odisha Grameen Bank | — | — | — | — | Bhubaneswar |  |
-| Puducherry Grama Bank | — | — | — | — | Pondicherry |  |
-| Punjab Gramin Bank | — | — | — | — | Kapurthala |  |
-| Rajasthan Gramin Bank | — | — | — | — | Jaipur |  |
-| Tamil Nadu Grama Bank | — | — | — | — | Salem |  |
-| Telangana Grameena Bank | — | — | — | — | Hyderabad |  |
-| Tripura Gramin Bank | — | — | — | — | Agartala |  |
-| Uttar Pradesh Gramin Bank | — | — | — | — | Lucknow |  |
-| Uttarakhand Gramin Bank | — | — | — | — | Dehradun |  |
-| West Bengal Gramin Bank | — | — | — | — | Berhampur |  |
+| Name | Sponsor Bank | Book (₹ L Cr) | GNPA % | NIM % | RoA % | Office City | Contact Person |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Andhra Pradesh Grameena Bank | Union Bank of India | — | — | — | — | Guntur |  |
+| Arunachal Pradesh Rural Bank | State Bank of India | — | — | — | — | Itanagar |  |
+| Assam Gramin Bank | Punjab National Bank | — | — | — | — | Guwahati |  |
+| Bihar Gramin Bank | Punjab National Bank | — | — | — | — | Patna |  |
+| Chhattisgarh Gramin Bank | State Bank of India | — | — | — | — | Raipur |  |
+| Gujarat Gramin Bank | Bank of Baroda | — | — | — | — | Vadodara |  |
+| Haryana Gramin Bank | Punjab National Bank | — | — | — | — | Rohtak |  |
+| Himachal Pradesh Gramin Bank | Punjab National Bank | — | — | — | — | Mandi |  |
+| Jammu and Kashmir Grameen Bank | Jammu & Kashmir Bank | — | — | — | — | Jammu |  |
+| Jharkhand Gramin Bank | State Bank of India | — | — | — | — | Ranchi |  |
+| Karnataka Grameena Bank | Canara Bank | — | — | — | — | Ballari |  |
+| Kerala Grameena Bank | Canara Bank | — | — | — | — | Malappuram |  |
+| Madhya Pradesh Gramin Bank | Bank of India | — | — | — | — | Indore |  |
+| Maharashtra Gramin Bank | Bank of Maharashtra | — | — | — | — | Chhatrapati Sambhajinagar |  |
+| Manipur Rural Bank | Punjab National Bank | — | — | — | — | Imphal |  |
+| Meghalaya Rural Bank | State Bank of India | — | — | — | — | Shillong |  |
+| Mizoram Rural Bank | State Bank of India | — | — | — | — | Aizawl |  |
+| Nagaland Rural Bank | State Bank of India | — | — | — | — | Kohima |  |
+| Odisha Grameen Bank | Indian Overseas Bank | — | — | — | — | Bhubaneswar |  |
+| Puducherry Grama Bank | Indian Bank | — | — | — | — | Pondicherry |  |
+| Punjab Gramin Bank | Punjab National Bank | — | — | — | — | Kapurthala |  |
+| Rajasthan Gramin Bank | State Bank of India | — | — | — | — | Jaipur |  |
+| Tamil Nadu Grama Bank | Indian Bank | — | — | — | — | Salem |  |
+| Telangana Grameena Bank | State Bank of India | — | — | — | — | Hyderabad |  |
+| Tripura Gramin Bank | Punjab National Bank | — | — | — | — | Agartala |  |
+| Uttar Pradesh Gramin Bank | Bank of Baroda | — | — | — | — | Lucknow |  |
+| Uttarakhand Gramin Bank | State Bank of India | — | — | — | — | Dehradun |  |
+| West Bengal Gramin Bank | Punjab National Bank | — | — | — | — | Berhampur |  |
